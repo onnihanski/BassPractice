@@ -9,6 +9,12 @@ let learn = null;
 let current = null;
 let bpmNow = 0;
 
+// Every bass pedal's effects as Maps, keyed by pedal id (loaded once).
+export async function loadEffects() {
+  await loadData();
+  return effects;
+}
+
 async function loadData() {
   if (effects) return;
   const get = async (path) => (await fetch(path)).json();

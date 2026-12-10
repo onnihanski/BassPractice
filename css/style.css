@@ -211,6 +211,8 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .seg [aria-checked="true"] { background: var(--text); color: var(--bg); font-weight: 700; }
 .ex-row { grid-template-columns: 2em minmax(0, 1fr) auto auto; }
 .ex-sum { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-why { color: var(--accent); font-size: 12px; }
+.tone-link-chain { max-width: 640px; margin: 12px 0 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 .tag { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .tag.five { border-color: var(--accent); color: var(--accent); }
@@ -274,3 +276,11 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .take { grid-template-columns: auto minmax(0, 1fr) auto auto; }
   .take audio { grid-column: 1 / -1; }
 }
+
+/* Offline chip: under the top bar, clear of the transport. */
+.offline-chip {
+  position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 1000; margin: 0;
+  max-width: min(92vw, 480px); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+.offline-chip::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); }

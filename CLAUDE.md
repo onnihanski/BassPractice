@@ -62,6 +62,11 @@ js/log.js             practice log: time per day/exercise, best clean BPM + hist
 js/practice-store.js  log in localStorage (bpractice.log, bpractice.progress, settings goal/streak); fires "bp-log"
 js/progress-ui.js     Today's Practice card and the Progress view (figures, 30 days, exercises, settings, backup file)
 js/takes.js           takes: input ch 0 + drums/count-in ch 1 into BassFXGen's worklet, aligned by the latency offset (typed or browser estimate), WAV in memory
+js/tone-match.js      #tone/<BassFXGen v2 link>: reads the link, ranks exercises that teach or use its effects (pure, tested)
+js/tone-link-ui.js    the #tone view: the recipe's chain and the matching exercises
+js/offline.js         registers sw.js, Offline chip
+sw.js                 service worker: network first (no-cache), stored copy offline; cache names bpractice-*, never touches BassFXGen's
+manifest.webmanifest, icons/  installable app; PNG icons made once from icons/icon.svg
 js/takes-ui.js        Takes view: list, download, delete, A/B of two takes at matched loudness (blind option), input and offset settings
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order

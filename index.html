@@ -6,7 +6,11 @@
   <title>BassPractice</title>
   <meta name="description" content="Bass exercises and grooves, each with a tone recipe for your Zoom pedal from BassFXGen.">
   <meta name="theme-color" content="#131417">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/offline.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -143,6 +147,17 @@
       </div>
       <p class="lesson-missing empty" id="lesson-missing" hidden>This exercise doesn't exist (any more). <a href="#library">Open the library</a>.</p>
     </section>
+    <section class="view" id="view-tone" data-view="tone" hidden>
+      <div class="page">
+        <div class="page-head"><h1>Practise with this tone</h1></div>
+        <p class="muted" id="tone-link-note">Loading the tone…</p>
+        <ol class="chain tone-link-chain" id="tone-link-chain"></ol>
+        <h2 id="tone-link-head" hidden>Exercises that suit it</h2>
+        <ol class="ex-list" id="tone-link-list"></ol>
+        <p><a id="tone-link-back" href="" hidden>Back to the tone in BassFXGen ↗</a></p>
+      </div>
+    </section>
+
     <section class="view" id="view-progress" data-view="progress" hidden>
       <div class="page">
         <div class="page-head"><h1>Progress</h1></div>
