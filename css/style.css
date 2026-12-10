@@ -159,3 +159,12 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 }
 .narrow-only { display: none; }
 @media (max-width: 959px) { .wide-only { display: none; } .narrow-only { display: inline; } }
+
+/* --- Speed trainer --- */
+.trainer { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.trainer-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0; font-size: 14px; color: var(--muted); }
+.trainer-fields input[type="number"] { width: 4em; min-height: 34px; padding: 2px 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.ladder { display: flex; align-items: flex-end; gap: 3px; height: 44px; margin: 6px 0; }
+.ladder i { flex: 1; max-width: 48px; background: #2f3137; border-radius: 3px 3px 0 0; }
+.ladder i.done { background: var(--ok); }
+.ladder i.now { background: var(--accent); }
