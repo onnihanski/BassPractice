@@ -12,6 +12,7 @@
     "js/pedals.js",
     "js/param-grid.js",
     "js/random.js",
+    "js/pedal-data.js",
     "js/learn.js",
     "js/practice-tempo.js",
     "js/drum-synth.js",

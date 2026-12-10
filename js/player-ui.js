@@ -7,6 +7,7 @@ import { clickBar, setLoopEnd, isWhole, tempoProgress } from './loop.js';
 import { GROOVES } from '../vendor/bassfxgen/js/drum-synth.js';
 import { trainerSteps, trainerPass, trainerLength, cleanTrainer, defaultTrainer } from './trainer.js';
 import { exerciseSettings, saveExerciseSettings } from './store.js';
+import { showTone, updateToneTempo } from './tone-ui.js';
 
 let tab = null;
 let ex = null;
@@ -37,6 +38,7 @@ function setBpm(value, { fromTrainer = false } = {}) {
   $('bpm').value = state.bpm;
   if (!fromTrainer) status(player.playing ? `${state.bpm} BPM from the next time round` : '');
   showTempo();
+  updateToneTempo(state.bpm);
 }
 
 // --- Speed trainer ---
@@ -234,6 +236,7 @@ export function showLesson(catalog, id) {
   setLoop([0, ex.bars.length - 1]);
   fillTrainerFields();
   setTrainerOn(!!saved.trainerOn);
+  showTone(ex, state.bpm);
 }
 
 export function leaveLesson() {

@@ -49,6 +49,8 @@ js/player-ui.js       exercise view (#l1/<id>): tab lane, inspector (Practice, A
 js/loop.js            loop bars: click/Shift-click a bar number, menus; tempo meter (pure, tested)
 js/trainer.js         speed trainer: tempo steps, which tempo a pass plays, length (pure, tested)
 js/store.js           localStorage with the bpractice. prefix, safely; per-exercise settings (key bpractice.exercises)
+js/tone.js            tone panel logic: recipe for the player's pedal (MS-60B+ borrows B2 recipes via pedal-data fitValues), chain, BassFXGen link (pure, tested)
+js/tone-ui.js         Tone panel; pedal choice in bpractice.settings.pedal, else BassFXGen's bassfxgen.pedal (read only)
 js/player.js          Web Audio player: renders each pass just before it is due (tempo can change between passes)
 js/schedule.js        pass timeline, playhead position, played time (pure, tested)
 js/pass-render.js     one pass as audio: demo bass + BassFXGen drums + count-in (pure, tested)
@@ -57,7 +59,7 @@ js/library-ui.js      Library view
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
 data/lessons/<track>.json  that track's exercises, in order
-scripts/              vendor-bassfxgen.mjs, vendor-files.json
+scripts/              vendor-bassfxgen.mjs + vendor-files.json; recipe-link.mjs makes and checks an exercise's recipe link from readable JSON
 tests/                node tests; tests/fixtures/lesson-ids.json locks exercise ids (add, never remove)
 precache.json         every file the app needs offline (tests/precache.test.js keeps it complete)
 ```
@@ -70,7 +72,9 @@ precache.json         every file the app needs offline (tests/precache.test.js k
 - Never: transcribed bass lines, riffs or tab of copyrighted songs (even short), lyrics,
   recordings, or artist/brand names in exercise titles. Song names only as in BassFXGen's
   song-tones.json ("for this tone, open this recipe").
-- Every exercise has `source` ("original" or "traditional") and `author`.
+- Every exercise has `source` ("original" or "traditional") and `author`, and a B2 Four recipe in
+  `recipes.b2four` (a BassFXGen v2 link without '#'; make it with scripts/recipe-link.mjs).
+  The MS-60B+ uses the B2 recipe when it has the effects; add `recipes.ms60bplus` only to override.
 - Effect and knob names stay as on the pedal (Zoom's PDFs). Knob meanings come from
   BassFXGen's learn.json (paraphrased, never copied from Zoom).
 - The owner decided (2026-12-10) exercises don't need his approval before merge.

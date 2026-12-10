@@ -38,6 +38,7 @@
       <div class="inspector" id="inspector">
         <div class="insp-tabs" role="tablist" aria-label="Exercise panels">
           <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="true">Practice</button>
+          <button type="button" role="tab" id="tab-tone" aria-controls="panel-tone" aria-selected="false">Tone</button>
           <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false">About</button>
         </div>
         <section class="insp-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
@@ -65,6 +66,16 @@
             <div class="ladder" id="ladder" aria-hidden="true"></div>
             <p class="hint small" id="trainer-summary"></p>
           </div>
+        </section>
+        <section class="insp-panel" id="panel-tone" role="tabpanel" aria-labelledby="tab-tone">
+          <div class="tone-head">
+            <h2>Tone</h2>
+            <label class="pedal-pick"><span class="sr">Your pedal</span><select id="pedal-pick"></select></label>
+          </div>
+          <ol class="chain" id="tone-chain"></ol>
+          <p class="tone-note small" id="tone-note"></p>
+          <div class="row"><span>On the pedal</span><b id="tone-hint"></b></div>
+          <p class="tone-links"><a id="tone-open" href="#" rel="noopener">Open in BassFXGen ↗</a></p>
         </section>
         <section class="insp-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
           <h2>About</h2>
