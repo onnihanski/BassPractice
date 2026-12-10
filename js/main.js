@@ -5,6 +5,10 @@ import { loadCatalog } from './catalog.js';
 import { renderLibrary } from './library-ui.js';
 import { showLesson, leaveLesson } from './player-ui.js';
 import { renderToday } from './today-ui.js';
+import { renderPracticeCard, renderProgress } from './progress-ui.js';
+import { getProgress } from './practice-store.js';
+import { practisedOn } from './log.js';
+import { localDay } from './routine.js';
 
 const fetchJson = async (path) => {
   const res = await fetch(path);
@@ -25,13 +29,33 @@ function show() {
   }
   if (current === 'lesson' && route.view !== 'lesson') leaveLesson();
   if (route.view === 'lesson') showLesson(catalog, route.id);
-  if (route.view === 'today') renderToday(catalog);
+  if (route.view === 'today') drawToday();
+  if (route.view === 'progress') renderProgress(catalog);
+  if (route.view === 'library') renderLibrary(catalog, { status: libraryStatus });
   if (route.view !== 'lesson') window.scrollTo(0, 0);
   current = route.view;
 }
 
+function drawToday() {
+  const progress = getProgress();
+  renderToday(catalog, { progress, done: practisedOn(progress, localDay()) });
+  renderPracticeCard();
+}
+
+// The Library row's status: best clean tempo, or a tick at the target.
+function libraryStatus(ex) {
+  const best = getProgress()[ex.id]?.best;
+  if (!best) return '';
+  return best >= ex.tempo.target ? '✓ target' : `${best} BPM`;
+}
+
 catalog = await loadCatalog(fetchJson);
-renderLibrary(catalog);
+renderLibrary(catalog, { status: libraryStatus });
 window.addEventListener('hashchange', show);
-document.addEventListener('bp-settings', () => { if (current === 'today') renderToday(catalog); });
+document.addEventListener('bp-settings', () => { if (current === 'today') drawToday(); });
+document.addEventListener('bp-log', () => {
+  if (current === 'today') drawToday();
+  if (current === 'progress') renderProgress(catalog);
+  if (current === 'library') renderLibrary(catalog, { status: libraryStatus });
+});
 show();

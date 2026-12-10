@@ -8,6 +8,8 @@ import { GROOVES } from '../vendor/bassfxgen/js/drum-synth.js';
 import { trainerSteps, trainerPass, trainerLength, cleanTrainer, defaultTrainer } from './trainer.js';
 import { exerciseSettings, saveExerciseSettings, readJson, writeJson } from './store.js';
 import { showTone, updateToneTempo } from './tone-ui.js';
+import { recordTime, recordClean, getProgress } from './practice-store.js';
+import { playedSeconds } from './schedule.js';
 
 let tab = null;
 let ex = null;
@@ -27,7 +29,7 @@ const player = createPlayer({
   render(pass, sampleRate) {
     return renderPass(ex, pass, sampleRate, { demo: true, drums: true });
   },
-  onStop() { showPlaying(false); },
+  onStop(timeline, t) { flushTime(timeline, t); showPlaying(false); },
 });
 
 const clampBpm = (v) => Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(v)));
@@ -142,7 +144,7 @@ function showPlaying(on) {
   $('play').classList.toggle('on', on);
   if (!on) tab?.setPlayhead(null);
   if (!on) status('');
-  if (!on) { ladderShown = null; drawLadder(null); }
+  if (!on) { ladderShown = null; drawLadder(null); clearInterval(flushTimer); }
 }
 
 async function togglePlay() {
@@ -150,12 +152,40 @@ async function togglePlay() {
   if (player.playing) return player.stop();
   if (state.trainerOn) setBpm(state.trainer.start, { fromTrainer: true });
   try {
+    flushed = 0;
     await player.start(ex.steps ?? 16);
     showPlaying(true);
+    clearInterval(flushTimer);
+    flushTimer = setInterval(() => flushTime(), 15000);
     requestAnimationFrame(follow);
   } catch (err) {
     status(`Sound didn't start: ${err.message}`);
   }
+}
+
+// Practice time goes into the log every 15 s while playing and when it stops,
+// so closing the tab loses at most a few seconds.
+let flushed = 0;
+let flushTimer = null;
+function flushTime(timeline = player.timeline, t = player.context?.currentTime ?? 0) {
+  if (!ex || !timeline.length) return;
+  const total = playedSeconds(timeline, t);
+  recordTime(ex.id, total - flushed);
+  flushed = total;
+}
+
+function showBest() {
+  const best = ex ? getProgress()[ex.id]?.best : null;
+  $('best-clean').textContent = best ? `${best} BPM` : '–';
+}
+
+function markCleanNow() {
+  if (!ex) return;
+  const p = recordClean(ex.id, state.bpm);
+  showBest();
+  if (!p) return status('Could not save (the browser blocks storage).');
+  const reached = state.bpm >= ex.tempo.target;
+  status(reached ? `Clean at ${state.bpm} BPM: target reached!` : `Saved: clean at ${state.bpm} BPM (best ${p.best}).`);
 }
 
 let ladderShown = null;
@@ -184,6 +214,8 @@ function follow() {
 
 function bind() {
   $('play').addEventListener('click', togglePlay);
+  $('clean').addEventListener('click', markCleanNow);
+  window.addEventListener('pagehide', () => { if (player.playing) flushTime(); });
   $('slower').addEventListener('click', () => setBpm(state.bpm - 2));
   $('faster').addEventListener('click', () => setBpm(state.bpm + 2));
   $('bpm').addEventListener('change', (e) => setBpm(e.target.value));
@@ -238,6 +270,7 @@ export function showLesson(catalog, id) {
   fillTrainerFields();
   setTrainerOn(!!saved.trainerOn);
   showTone(ex, state.bpm);
+  showBest();
 }
 
 export function leaveLesson() {
