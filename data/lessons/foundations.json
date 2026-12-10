@@ -1,0 +1,111 @@
+{
+  "track": "foundations",
+  "exercises": [
+    {
+      "id": "open-string-quarters",
+      "title": "Quarter notes on open strings",
+      "summary": "Four notes a bar on each open string, right on the click. The first step to steady time.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 4,
+      "bars": [
+        "E0 E0 E0 E0",
+        "A0 A0 A0 A0",
+        "D0 D0 D0 D0",
+        "G0 G0 G0 G0"
+      ],
+      "tempo": {
+        "start": 60,
+        "target": 90,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "click",
+      "rhythm": "METRO4",
+      "focus": [
+        "time",
+        "even volume"
+      ],
+      "tips": [
+        "Alternate your index and middle fingers, even when you repeat the same note.",
+        "Let each note ring until the next one: no gaps, no overlap."
+      ]
+    },
+    {
+      "id": "root-fifth-octave",
+      "title": "Root, fifth, octave",
+      "summary": "The shape behind countless bass lines: root, fifth and octave over A, D and E, in eighth notes. The last note leads back to the start.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E5 - A7 - D7 - A7 -",
+        "A5 - D7 - G7 - D7 -",
+        "A7 - D9 - G9 - D9 -",
+        "E5 - A7 - D7 - E4 -"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 110,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS1",
+      "genre": "rock",
+      "focus": [
+        "fretting-hand shape",
+        "string crossing"
+      ],
+      "tips": [
+        "Keep one hand shape for every chord: only the starting string and fret change.",
+        "Mute the string you just left with your plucking finger when you move to a higher string."
+      ]
+    },
+    {
+      "id": "low-b-roots",
+      "title": "Low B roots on a 5-string",
+      "summary": "Walk down to the low B string and back, keeping the low notes as clean and even as the high ones.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 5,
+      "steps": 8,
+      "bars": [
+        "E0 - E0 - B3 - B3 -",
+        "B0 - B0 - B5 - B5 -",
+        "E0 - E0 - B3 - B3 -",
+        "B5 - B3 - B2 - B0 -"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 100,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS2",
+      "focus": [
+        "low B string",
+        "muting unused strings"
+      ],
+      "tips": [
+        "Rest your thumb on the B string when you play higher strings, so it can't ring.",
+        "Low notes sound slower: play them right on the beat, not after it."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "track": "groove",
+  "exercises": [
+    {
+      "id": "octave-16ths-e",
+      "title": "Octave 16ths in E",
+      "summary": "Root and octave with dead notes in between: the bouncing line of disco and funk. The dead notes keep your hand moving in sixteenths.",
+      "level": 2, "source": "original", "author": "Claude", "instrument": "bass", "strings": 4,
+      "steps": 16,
+      "bars": [
+        "E0 Ex D2 Ex | E0 Ex D2 Ex | A0 Ax G2 Ax | A0 Ax G2 Ax",
+        "A5 Ax G7 Ax | A5 Ax G7 Ax | E0 Ex D2 Ex | E0 Ex D2^ ."
+      ],
+      "tempo": { "start": 84, "target": 112, "trainer": { "step": 4, "reps": 4 } },
+      "drums": "four",
+      "rhythm": "DISCO",
+      "genre": "funk",
+      "focus": ["muting", "even 16ths"],
+      "tips": [
+        "Dead notes: lay your fretting fingers on the string without pressing, then pluck. You should hear a click, not a pitch.",
+        "Keep your plucking fingers alternating through the dead notes. They are part of the groove, not gaps."
+      ]
+    }
+  ]
+}

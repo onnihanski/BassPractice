@@ -1,0 +1,11 @@
+{
+  "notes": [
+    "Tracks in the order the Library shows them. Each track's exercises are in data/lessons/<id>.json, in order.",
+    "Exercise ids never change once merged (links and the practice log use them): tests/fixtures/lesson-ids.json locks them."
+  ],
+  "tracks": [
+    { "id": "foundations", "title": "Foundations", "summary": "Steady time, clean notes and the shapes every bass line is built from." },
+    { "id": "groove", "title": "Groove & feel", "summary": "Grooves that teach the feel of a style, with drums to match." },
+    { "id": "tone", "title": "Tone with effects", "summary": "One effect at a time: what it does under your fingers, and how to play into it." }
+  ]
+}

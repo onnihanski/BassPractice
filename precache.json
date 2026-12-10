@@ -2,7 +2,13 @@
   "files": [
     "./",
     "css/style.css",
+    "data/lessons/foundations.json",
+    "data/lessons/groove.json",
+    "data/lessons/tone.json",
+    "data/tracks.json",
     "index.html",
+    "js/catalog.js",
+    "js/lesson.js",
     "js/main.js",
     "js/route.js",
     "vendor/bassfxgen/data/effects.json",
