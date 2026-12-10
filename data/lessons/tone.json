@@ -1,1 +1,333 @@
-{ "track": "tone", "exercises": [] }
+{
+  "track": "tone",
+  "exercises": [
+    {
+      "id": "tone-compressor",
+      "title": "Compressor: even out your fingers",
+      "summary": "Accented and soft notes on one string. Switch the compressor on and off: it squeezes the loud and soft notes closer together.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "A0^ A0 A0 A0 A0^ A0 A0 A0",
+        "A0g A0 A0^ A0 A0g A0 A0^ A0",
+        "D0^ D0 D0 D0 D0^ D0 D0 D0",
+        "D0g D0 D0^ D0 A0 A0 E0 ."
+      ],
+      "tempo": {
+        "start": 80,
+        "target": 110,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS1",
+      "recipes": {
+        "b2four": "v2/b2four/n=Squeeze/l=80/black-optical-compressor:70,50,55,70/sb-preamp-1:6,0,5,80"
+      },
+      "focus": [
+        "dynamics",
+        "compression"
+      ],
+      "learn": [
+        "DYNAMICS"
+      ],
+      "tips": [
+        "Play the accents really hard and the ghost notes really soft, then turn the compressor on (footswitch) and listen to the gap shrink.",
+        "Too much compression flattens the groove: back COMP off until the accents still stand out a little."
+      ]
+    },
+    {
+      "id": "tone-envelope-filter",
+      "title": "Envelope filter: dig in to open it",
+      "summary": "A funk line in A where how hard you pluck moves the filter: soft notes stay dark, hard ones quack.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 16,
+      "bars": [
+        "A0^ . A0g A0 | . A0g G0 . | A0^ . A0g A0 | D2 . D0 .",
+        "A0^ . A0g A0 | . A0g G0 . | D2^ . D0g D2 | E3 . E5 ."
+      ],
+      "tempo": {
+        "start": 80,
+        "target": 104,
+        "trainer": {
+          "step": 4,
+          "reps": 4
+        }
+      },
+      "drums": "sixteen",
+      "rhythm": "FUNK1",
+      "genre": "funk",
+      "recipes": {
+        "b2four": "v2/b2four/n=Env%20Quack/l=80/dynamic-compressor:6,1,50,80/envelope-filter:35,65,0,80/ag-750:55,55,55,15,1,0,75,100"
+      },
+      "focus": [
+        "dynamics",
+        "envelope filter"
+      ],
+      "learn": [
+        "FILTER"
+      ],
+      "tips": [
+        "The filter follows your attack. Play the accents hard and the ghosts soft, and the line starts to talk.",
+        "If it quacks on every note, raise THRSHLD; if it never opens, lower it."
+      ]
+    },
+    {
+      "id": "tone-octaver",
+      "title": "Octaver: simple root lines",
+      "summary": "Long single notes on the D string. An octaver adds a note an octave below, and it tracks best with clean, single notes.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "D5 - - - - - D5 -",
+        "D3 - - - - - D3 -",
+        "D0 - - - - - D0 -",
+        "D3 - - - D5 - D7 -"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 100,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "four",
+      "rhythm": "DISCO",
+      "recipes": {
+        "b2four": "v2/b2four/n=Sub%20Octave/l=75/dynamic-compressor:5,1,50,80/bass-octaver:70,6,4,70/ag-750:50,55,55,15,0,0,75,100"
+      },
+      "focus": [
+        "clean single notes",
+        "octaver tracking"
+      ],
+      "learn": [
+        "PITCH SHIFT"
+      ],
+      "tips": [
+        "Play one note at a time and stop each before the next: two strings ringing confuse the octaver.",
+        "Play higher up the neck. Octavers track the D and G strings better than the low E."
+      ]
+    },
+    {
+      "id": "tone-drive-blend",
+      "title": "Drive with blend: keep the low end",
+      "summary": "Root-and-fifth double stops then eighth-note roots. The blend knob mixes clean bass back under the drive, so the bottom stays solid.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E0+A2 - - - E0 E0 E0 E0",
+        "E3+A5 - - - E3 E3 E3 E3",
+        "A0+D2 - - - A0 A0 A0 A0",
+        "A2+D4 - - - E0 E0 E2 E3"
+      ],
+      "tempo": {
+        "start": 90,
+        "target": 130,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "ROCK2",
+      "genre": "rock",
+      "recipes": {
+        "b2four": "v2/b2four/n=Blend%20Drive/l=80/bass-ts-drive:25,50,45,75/ampg-svt:4,19,0,2,20,0,75,100"
+      },
+      "focus": [
+        "double stops",
+        "drive and blend"
+      ],
+      "learn": [
+        "DRIVE"
+      ],
+      "tips": [
+        "Mute the string you are not playing with spare fingers: drive makes every stray sound louder.",
+        "Turn the blend (BALANCE) down and up while you play: find where the grit and the low end both come through."
+      ]
+    },
+    {
+      "id": "tone-chorus-double-stops",
+      "title": "Chorus on double stops",
+      "summary": "Slow two-note chords on the D and G strings. Chorus thickens notes that ring, so this is where it shines.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 4,
+      "bars": [
+        "D5+G4 - - -",
+        "D3+G2 - - -",
+        "D2+G1 - D2+G1 -",
+        "A5+D4 - - -"
+      ],
+      "tempo": {
+        "start": 66,
+        "target": 84,
+        "trainer": {
+          "step": 3,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS1",
+      "genre": "pop",
+      "recipes": {
+        "b2four": "v2/b2four/n=Wide%20Chorus/l=75/dynamic-compressor:4,1,50,80/chorus-one:60,30,60,50/sb-preamp-1:5,0,6,80"
+      },
+      "focus": [
+        "double stops",
+        "letting notes ring"
+      ],
+      "learn": [
+        "MODULATION"
+      ],
+      "tips": [
+        "Pluck both strings at once with two fingers, and let them ring for the whole bar.",
+        "Chorus on the low notes can sound wobbly: many players keep the MIX lower on bass than on guitar."
+      ]
+    },
+    {
+      "id": "tone-delay-dotted",
+      "title": "Delay in time: dotted eighths",
+      "summary": "Sparse notes with rests, and a delay set to a dotted eighth at 90 BPM, so the echoes fill the gaps in rhythm.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "A7 - . . . . . .",
+        "A5 - . . . . . .",
+        "A3 - . . . . . .",
+        "A5 - . . A7 - . ."
+      ],
+      "tempo": {
+        "start": 90,
+        "target": 90
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS2",
+      "genre": "ambient",
+      "recipes": {
+        "b2four": "v2/b2four/n=Dotted%20Echo/l=75/dynamic-compressor:4,1,50,80/delay:500,0,35,35/sb-preamp-1:6,0,5,80"
+      },
+      "focus": [
+        "space",
+        "delay time"
+      ],
+      "learn": [
+        "DELAY"
+      ],
+      "tips": [
+        "The delay TIME is 500 ms: a dotted eighth at 90 BPM. At another tempo, set TIME to 45000 divided by the BPM.",
+        "Leave the rests empty and let the echoes answer you."
+      ]
+    },
+    {
+      "id": "tone-synth-legato",
+      "title": "Synth bass: legato single notes",
+      "summary": "Hammer-ons and pull-offs on one string, so every note flows into the next. Bass synths track one note at a time.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E0 - - E3h - - E5h -",
+        "E5 - - E3p - - E0p -",
+        "A0 - - A3h - - A5h -",
+        "A3 - - A0p - - E3 -"
+      ],
+      "tempo": {
+        "start": 80,
+        "target": 110,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "four",
+      "rhythm": "NEWWAVE",
+      "genre": "synthwave",
+      "recipes": {
+        "b2four": "v2/b2four/n=Synth%20Legato/l=75/dynamic-compressor:6,1,50,80/bass-synthesizer:0,55,20,50,40,0,70,80/sb-preamp-1:6,0,4,80"
+      },
+      "focus": [
+        "legato",
+        "synth tracking"
+      ],
+      "learn": [
+        "SYNTH"
+      ],
+      "tips": [
+        "Hammer firmly enough that the new note sounds without plucking. The synth hears a clean change of pitch.",
+        "Mute everything else: a ringing open string can make a synth jump."
+      ]
+    },
+    {
+      "id": "tone-fretless-slides",
+      "title": "Fretless simulator: slides",
+      "summary": "Slides into long notes in D minor. A fretless simulator softens the attack; slides and long notes sell the sound.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "A5 - - - - - D3s -",
+        "D3 - - - - - D5s -",
+        "D7s - - - D5 - D3 -",
+        "A5 - - - - - . ."
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 96,
+        "trainer": {
+          "step": 4,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS1",
+      "genre": "fusion",
+      "recipes": {
+        "b2four": "v2/b2four/n=Fretless%20Mwah/l=75/dynamic-compressor:5,1,50,80/fretless-simulator:18,6,30,80/sb-preamp-1:5,2,5,80"
+      },
+      "focus": [
+        "slides",
+        "long notes"
+      ],
+      "learn": [
+        "SFX"
+      ],
+      "tips": [
+        "Start each slide a fret or two below the target and arrive right on the beat.",
+        "Pluck nearer the bridge for more of the fretless \"mwah\"."
+      ]
+    }
+  ]
+}

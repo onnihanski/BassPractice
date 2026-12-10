@@ -6,6 +6,27 @@
     "open-string-quarters",
     "root-fifth-octave",
     "low-b-roots",
-    "octave-16ths-e"
+    "octave-16ths-e",
+    "finger-alternation-eighths",
+    "muting-rests",
+    "major-scale-g",
+    "minor-arpeggios",
+    "walking-approach-notes",
+    "twelve-bar-boogie",
+    "rock-eighths-accents",
+    "ghost-notes-16ths",
+    "one-drop-reggae",
+    "soul-eighths-pickups",
+    "slap-thumb-pop",
+    "punk-downstrokes",
+    "country-two-beat",
+    "tone-compressor",
+    "tone-envelope-filter",
+    "tone-octaver",
+    "tone-drive-blend",
+    "tone-chorus-double-stops",
+    "tone-delay-dotted",
+    "tone-synth-legato",
+    "tone-fretless-slides"
   ]
 }

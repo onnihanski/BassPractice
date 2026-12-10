@@ -2,6 +2,45 @@
   "track": "groove",
   "exercises": [
     {
+      "id": "rock-eighths-accents",
+      "title": "Driving rock eighths",
+      "summary": "Steady eighth notes on E, C and D with an accent on every beat 1 and 3. Even, relentless, locked to the kick drum.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E0^ E0 E0 E0 E0^ E0 E0 E0",
+        "E0^ E0 E0 E0 E0^ E0 E0 E0",
+        "A3^ A3 A3 A3 A3^ A3 A3 A3",
+        "A5^ A5 A5 A5 E3 E3 E2 E2"
+      ],
+      "tempo": {
+        "start": 100,
+        "target": 150,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "ROCK1",
+      "genre": "rock",
+      "recipes": {
+        "b2four": "v2/b2four/n=Rock%20Eighths/l=80/black-optical-compressor:50,50,50,75/ampg-svt:4,21,3,2,25,0,75,100"
+      },
+      "focus": [
+        "steady eighths",
+        "accents"
+      ],
+      "tips": [
+        "Every note the same length: let each one ring right up to the next.",
+        "Play it with fingers and then with a pick. The pick gives more attack, fingers more body."
+      ]
+    },
+    {
       "id": "octave-16ths-e",
       "title": "Octave 16ths in E",
       "summary": "Root and octave with dead notes in between: the bouncing line of disco and funk. The dead notes keep your hand moving in sixteenths.",
@@ -37,6 +76,236 @@
       "recipes": {
         "b2four": "v2/b2four/n=Disco%20Octave/l=80/dynamic-compressor:6,1,55,80/envelope-filter:40,60,0,80/ag-750:55,50,60,15,1,0,75,100"
       }
+    },
+    {
+      "id": "ghost-notes-16ths",
+      "title": "Ghost notes in 16ths",
+      "summary": "A funk line in E where soft ghost notes and dead notes fill the sixteenths between the real notes.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 16,
+      "bars": [
+        "E0^ . E0g E0g | Ex E0g D2 . | E0 . E0g E0g | D2 Dx A2 A2g",
+        "E0^ . E0g E0g | Ex E0g D2 . | G0 . G2 Gx | D2 . A2 Ax"
+      ],
+      "tempo": {
+        "start": 76,
+        "target": 104,
+        "trainer": {
+          "step": 4,
+          "reps": 4
+        }
+      },
+      "drums": "sixteen",
+      "rhythm": "FUNK1",
+      "genre": "funk",
+      "recipes": {
+        "b2four": "v2/b2four/n=Funk%20Ghosts/l=80/dynamic-compressor:7,1,60,80/ag-750:55,55,62,12,1,0,75,100"
+      },
+      "focus": [
+        "ghost notes",
+        "dynamics"
+      ],
+      "tips": [
+        "Ghost notes are barely there: pluck them very softly, the real notes much harder.",
+        "Count \"1 e and a\" out loud at a slow tempo before you speed up."
+      ]
+    },
+    {
+      "id": "one-drop-reggae",
+      "title": "One drop: lay it back",
+      "summary": "A reggae line in A minor that leaves space: long notes, rests, and nothing on the third beat where the drums drop.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 16,
+      "bars": [
+        "A0 - - - . . A0 . | A3 - . . E3 - . .",
+        "A0 - - - . . A0 . | A3 - . . E5 - . .",
+        "A5 - - - . . A5 . | D3 - . . A7 - . .",
+        "A7 - - - . . A7 . | D5 - . . A5 - A3 -"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 84,
+        "trainer": {
+          "step": 2,
+          "reps": 4
+        }
+      },
+      "drums": "onedrop",
+      "rhythm": "ONEDROP",
+      "genre": "reggae",
+      "recipes": {
+        "b2four": "v2/b2four/n=Dub%20Low/l=75/black-optical-compressor:40,50,50,75/high-eq:1,6,0,85/ag-750:70,45,35,15,0,1,75,100"
+      },
+      "focus": [
+        "space",
+        "laid-back feel"
+      ],
+      "tips": [
+        "Play a hair behind the beat. Reggae bass sits back; it never pushes.",
+        "Pluck near the neck with the flat of your finger for a round, deep sound."
+      ]
+    },
+    {
+      "id": "soul-eighths-pickups",
+      "title": "Soul eighths with pickups",
+      "summary": "A Motown-style line in C: roots and fifths with a chromatic note at the end of each bar that walks into the next chord.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "A3 - . A3 D5 - A7 -",
+        "D3 - . D3 D7 - D4 -",
+        "D5 - . D5 A7 - A2 -",
+        "A3 - . A3 D5 - A3 ."
+      ],
+      "tempo": {
+        "start": 90,
+        "target": 120,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "MOTOWN",
+      "genre": "soul",
+      "recipes": {
+        "b2four": "v2/b2four/n=Soul%20Flats/l=75/black-optical-compressor:50,50,50,75/high-eq:0,8,-7,80/ag-750:62,58,38,15,0,0,75,100"
+      },
+      "focus": [
+        "chromatic pickups",
+        "short notes"
+      ],
+      "tips": [
+        "The last note of each bar is a half step from the next root: it makes the chord change feel inevitable.",
+        "Old soul records used flatwound strings and a mute: think short and round, not long and bright."
+      ]
+    },
+    {
+      "id": "slap-thumb-pop",
+      "title": "First slap: thumb and pop",
+      "summary": "Thumb on the low E, pop the octave on the D string, dead notes in between. The basic slap motion, slowly.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 16,
+      "bars": [
+        "E0T . ExT E0T | . . D2P . | E0T . ExT E0T | . D2P . .",
+        "A0T . AxT A0T | . . G2P . | E0T . E0T . | D2P . D2P ."
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 96,
+        "trainer": {
+          "step": 4,
+          "reps": 4
+        }
+      },
+      "drums": "sixteen",
+      "rhythm": "FUNK2",
+      "genre": "funk",
+      "recipes": {
+        "b2four": "v2/b2four/n=Slap%20Scoop/l=80/dynamic-compressor:7,1,65,80/bass-graphic-eq:3,2,-4,-4,-2,3,2,80/ag-750:55,55,65,15,1,0,75,100"
+      },
+      "focus": [
+        "slap technique",
+        "muting"
+      ],
+      "tips": [
+        "Bounce the side of your thumb off the string near the end of the neck, as if dribbling a ball. Don't push through it.",
+        "For the pop, hook the string with your index finger and let it snap back against the frets."
+      ]
+    },
+    {
+      "id": "punk-downstrokes",
+      "title": "Punk downstrokes",
+      "summary": "Fast eighth notes through E, C, G and D. Build the stamina to keep every note even at the end of the song too.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E0 E0 E0 E0 E0 E0 E0 E0",
+        "A3 A3 A3 A3 A3 A3 A3 A3",
+        "E3 E3 E3 E3 E3 E3 E3 E3",
+        "A5 A5 A5 A5 A5 A5 A5 A5"
+      ],
+      "tempo": {
+        "start": 140,
+        "target": 190,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "punk",
+      "rhythm": "PUNK",
+      "genre": "punk",
+      "recipes": {
+        "b2four": "v2/b2four/n=Punk%20Grit/l=80/bass-ts-drive:25,55,55,75/ampg-svt:4,22,4,2,25,0,75,100"
+      },
+      "focus": [
+        "stamina",
+        "pick downstrokes"
+      ],
+      "tips": [
+        "With a pick, all downstrokes: move from the wrist, not the elbow, and stay relaxed.",
+        "If your arm tightens up, drop the tempo by 10 and build up again with the speed trainer."
+      ]
+    },
+    {
+      "id": "country-two-beat",
+      "title": "Country two-beat with walk-ups",
+      "summary": "Root and fifth on the beats, and a walk up into the next chord. Simple, bouncy and always in time.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 4,
+      "bars": [
+        "E3 A5 E3 A5",
+        "E3 A5 E5 E7",
+        "A3 E3 A3 E3",
+        "A5 E5 A5 E5"
+      ],
+      "tempo": {
+        "start": 90,
+        "target": 130,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "COUNTRY",
+      "genre": "country",
+      "recipes": {
+        "b2four": "v2/b2four/n=Two%20Beat/l=80/black-optical-compressor:40,50,50,75/ag-750:55,50,60,15,0,0,75,100"
+      },
+      "focus": [
+        "root and fifth",
+        "walk-ups"
+      ],
+      "tips": [
+        "Each note a little shorter than its beat: bounce, don't drone.",
+        "The walk-up in bar 2 (G, A, B) leads to C. Play it a touch louder so it's heard."
+      ]
     }
   ]
 }

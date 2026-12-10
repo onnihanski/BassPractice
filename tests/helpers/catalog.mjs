@@ -21,6 +21,7 @@ export function knownIds() {
     grooves: GROOVES.map((g) => g.id),
     rhythms: RHYTHM_PATTERNS,
     genres: styles.genres.map((g) => g.id),
+    learn: Object.keys(readJson('vendor/bassfxgen/data/learn.json').categories),
     pedals: Object.values(PEDALS).filter((p) => p.instrument === 'bass').map((p) => p.id),
   };
 }
