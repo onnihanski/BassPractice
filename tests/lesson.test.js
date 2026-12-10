@@ -90,3 +90,10 @@ test('filters: level, 4-string only, words', () => {
   assert.ok(filterExercises(cat, { level: 1 }).every((e) => e.level === 1));
   assert.deepEqual(filterExercises(cat, { text: 'low B' }).map((e) => e.id), ['low-b-roots']);
 });
+
+import { legendFor } from '../js/lesson.js';
+
+test('the legend lists only the signs an exercise uses', () => {
+  assert.deepEqual(legendFor({ steps: 4, bars: ['E0 - Ex G2g'] }).map((l) => l.key), ['hold', 'dead', 'ghost']);
+  assert.deepEqual(legendFor({ steps: 4, bars: ['E0T . D2P^ .'] }).map((l) => l.key), ['accent', 'thumb', 'pop']);
+});

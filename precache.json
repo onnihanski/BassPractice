@@ -11,6 +11,7 @@
     "js/catalog.js",
     "js/lesson.js",
     "js/library-ui.js",
+    "js/loop.js",
     "js/main.js",
     "js/pass-render.js",
     "js/player-ui.js",

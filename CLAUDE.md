@@ -45,7 +45,8 @@ js/lesson.js          exercise format: tab tokens → notes, checks (pure, teste
 js/catalog.js         tracks + exercises from data/, filters (pure, tested)
 js/tab-layout.js      tab lane layout: rows of bars, notes, holds, marks, playhead, loop boxes; tab as text (pure, tested)
 js/tab-view.js        draws the layout as SVG, moves playhead and loop box
-js/player-ui.js       exercise view (#l1/<id>): tab lane + transport (play, tempo, demo/drums/count-in, keys Space [ ])
+js/player-ui.js       exercise view (#l1/<id>): tab lane, inspector (Practice, About; tabs under 960 px) + transport (play, tempo, demo/drums/count-in, keys Space [ ])
+js/loop.js            loop bars: click/Shift-click a bar number, menus; tempo meter (pure, tested)
 js/player.js          Web Audio player: renders each pass just before it is due (tempo can change between passes)
 js/schedule.js        pass timeline, playhead position, played time (pure, tested)
 js/pass-render.js     one pass as audio: demo bass + BassFXGen drums + count-in (pure, tested)
