@@ -35,6 +35,20 @@
         <p id="lesson-summary" class="muted"></p>
       </div>
       <div class="lane"><div id="tab-lane"></div></div>
+      <div class="transport" id="transport">
+        <button type="button" class="play" id="play" aria-keyshortcuts="Space">Play</button>
+        <div class="t-group tempo">
+          <button type="button" id="slower" aria-label="Slower" aria-keyshortcuts="[">−</button>
+          <label class="bpm"><input id="bpm" type="number" inputmode="numeric" min="40" max="250" step="1" aria-label="Tempo in BPM"><span>BPM</span></label>
+          <button type="button" id="faster" aria-label="Faster" aria-keyshortcuts="]">+</button>
+        </div>
+        <div class="t-group">
+          <label class="switch"><input type="checkbox" id="demo-on" checked> Demo</label>
+          <label class="switch"><input type="checkbox" id="drums-on" checked> Drums</label>
+          <label class="switch"><input type="checkbox" id="countin-on" checked> Count-in</label>
+        </div>
+        <p class="t-status" id="t-status" aria-live="polite"></p>
+      </div>
       <p class="lesson-missing empty" id="lesson-missing" hidden>This exercise doesn't exist (any more). <a href="#library">Open the library</a>.</p>
     </section>
     <section class="view" id="view-progress" data-view="progress" hidden>

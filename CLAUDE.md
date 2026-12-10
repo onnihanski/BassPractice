@@ -45,7 +45,11 @@ js/lesson.js          exercise format: tab tokens → notes, checks (pure, teste
 js/catalog.js         tracks + exercises from data/, filters (pure, tested)
 js/tab-layout.js      tab lane layout: rows of bars, notes, holds, marks, playhead, loop boxes; tab as text (pure, tested)
 js/tab-view.js        draws the layout as SVG, moves playhead and loop box
-js/player-ui.js       exercise view (#l1/<id>)
+js/player-ui.js       exercise view (#l1/<id>): tab lane + transport (play, tempo, demo/drums/count-in, keys Space [ ])
+js/player.js          Web Audio player: renders each pass just before it is due (tempo can change between passes)
+js/schedule.js        pass timeline, playhead position, played time (pure, tested)
+js/pass-render.js     one pass as audio: demo bass + BassFXGen drums + count-in (pure, tested)
+js/bass-synth.js      demo bass: Karplus-Strong pluck per note, dead notes, ghost/accent/slap voices (pure, tested); a sketch, not a real bass
 js/library-ui.js      Library view
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
