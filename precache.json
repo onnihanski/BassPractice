@@ -1,0 +1,28 @@
+{
+  "files": [
+    "./",
+    "css/style.css",
+    "index.html",
+    "js/main.js",
+    "js/route.js",
+    "vendor/bassfxgen/data/effects.json",
+    "vendor/bassfxgen/data/learn.json",
+    "vendor/bassfxgen/data/ms60bplus-effects.json",
+    "vendor/bassfxgen/data/styles.json",
+    "vendor/bassfxgen/js/ab-compare.js",
+    "vendor/bassfxgen/js/drum-synth.js",
+    "vendor/bassfxgen/js/favourites.js",
+    "vendor/bassfxgen/js/generator.js",
+    "vendor/bassfxgen/js/learn.js",
+    "vendor/bassfxgen/js/param-grid.js",
+    "vendor/bassfxgen/js/pedals.js",
+    "vendor/bassfxgen/js/practice-tempo.js",
+    "vendor/bassfxgen/js/preview-loops.js",
+    "vendor/bassfxgen/js/random.js",
+    "vendor/bassfxgen/js/ratings.js",
+    "vendor/bassfxgen/js/rules.js",
+    "vendor/bassfxgen/js/share-link.js",
+    "vendor/bassfxgen/js/take-recorder-worklet.js",
+    "vendor/bassfxgen/js/take-recorder.js"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "notes": [
+    "Files copied unchanged from BassFXGen (github.com/onnihanski/BassFXGen) by scripts/vendor-bassfxgen.mjs.",
+    "Keep this list to what BassPractice imports. Their own imports must be in it too (tests/vendor.test.js checks)."
+  ],
+  "files": [
+    "js/share-link.js",
+    "js/generator.js",
+    "js/favourites.js",
+    "js/ratings.js",
+    "js/rules.js",
+    "js/pedals.js",
+    "js/param-grid.js",
+    "js/random.js",
+    "js/learn.js",
+    "js/practice-tempo.js",
+    "js/drum-synth.js",
+    "js/preview-loops.js",
+    "js/take-recorder.js",
+    "js/take-recorder-worklet.js",
+    "js/ab-compare.js",
+    "data/effects.json",
+    "data/ms60bplus-effects.json",
+    "data/styles.json",
+    "data/learn.json"
+  ]
+}

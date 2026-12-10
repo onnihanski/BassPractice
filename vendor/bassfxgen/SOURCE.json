@@ -1,0 +1,26 @@
+{
+  "repo": "https://github.com/onnihanski/BassFXGen",
+  "commit": "10084b67bb65c56e2f3f78dec4347a8bd44614b9",
+  "licence": "MIT, Copyright (c) 2026 Onni Hanski",
+  "files": {
+    "js/share-link.js": "496534f935a7ade72ffcb097c8463782b67d0ec46f65ef49119e5285c7ff423f",
+    "js/generator.js": "edd0b80db0f1aad68050c16959fce9c34050b3f4e12a0838b38591ab672cf8e9",
+    "js/favourites.js": "fd7ad1d5d04a5a0e2161abd51f049e8887cf8ff021090d4ef818622160e7e91c",
+    "js/ratings.js": "3e95bba3220a1ba8774343f41c833dcf979d6c7ada1feb2c4b0895dfe2e69997",
+    "js/rules.js": "75ef807822d349173c4a39bd4357e9542fa90a872966f2e26e9df3427b22e8ad",
+    "js/pedals.js": "a80631105784104f4e16c3fb2207a342ada2eb9ebe8eeb72e9b92c91aee11a07",
+    "js/param-grid.js": "05daa4c8204e436494a65bf1655dad8331a213104308f219b30983ca2ba5199e",
+    "js/random.js": "8f914dbb30705a4a786b4d9542a13a86f28aec20b39a9cfa6e1908ddda90dcf7",
+    "js/learn.js": "f0dbd73ac648cd5d35fd6a5012f7929140f4b4991cabca7c26a19391f61c4d2c",
+    "js/practice-tempo.js": "f0f15cd2337fca6fe48ad0496b18cce86b0921befabcd3f65db7f2ce95ecef1e",
+    "js/drum-synth.js": "5a590b99d19b9906a06248c75f3d5e314f3fc648293df21fb568ef8d4b29816e",
+    "js/preview-loops.js": "110383abeb662e14485549b03dc024f4bada16f1a8859814cebfa29c1111ba87",
+    "js/take-recorder.js": "29cdc9a89114d50cfcb9ce98ca5bc451c8638090ce6d826b5fc75ce39e98cf4a",
+    "js/take-recorder-worklet.js": "17e0c4584ac553255fca3651efe475410218466361cd9a3809eda484ee2fe777",
+    "js/ab-compare.js": "9de98ad293039b603f65e30975e04d727d25dd77be0c109f60eb5a23d685f0f7",
+    "data/effects.json": "8853277c8483a11b2ec14bac7b2147ea57c119f5e44668ef910c2a26b2a00fa2",
+    "data/ms60bplus-effects.json": "08164a09dcac997e63d437d7f8049c0eafb802fce5a418a9565f4737898b2e06",
+    "data/styles.json": "a2bec7d4c7cdb6ac957e78586eaec003ff459e9788a1d6d3caf18c0513107f40",
+    "data/learn.json": "1f638160ccbbe80ddabcee610c6cae4bc8f7fb58440755a1bc961e527608b7df"
+  }
+}

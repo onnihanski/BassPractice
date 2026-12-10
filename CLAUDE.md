@@ -1,0 +1,71 @@
+# BassPractice
+
+A browser app for bass practice: exercises and grooves, each tied to a tone recipe
+for a Zoom bass pedal from BassFXGen (github.com/onnihanski/BassFXGen). Sister app of
+BassFXGen, same owner, same look (the "Editor" layout: content on top, inspector below,
+transport bar at the bottom).
+
+Plan (approved 2026-12-10): https://claude.ai/artifact/6KH226GCCWeNvN4yiGbMP5
+
+## Working style
+
+- Working language (replies, commit messages, code, comments, UI text) is English.
+- One small working step per PR. Say briefly what changed and why.
+- Track work in GitHub issues (milestones "Practice MVP", "Practice Phase 2"). Reference the issue
+  in the commit ("Closes #N").
+- Ask before adding dependencies (npm packages) or build tools.
+
+## Technology
+
+- Plain HTML + CSS + JavaScript ES modules. No framework, no build step, no server, no API keys.
+- Local server: `python -m http.server 8000` → http://localhost:8000 (modules don't work from file://).
+- Hosting: GitHub Pages from main, at onnihanski.github.io/BassPractice/. BassFXGen is on the same
+  origin (onnihanski.github.io), so localStorage is shared: every key here starts with `bpractice.`,
+  and BassFXGen's keys are only ever READ, never written.
+- Tests: Node's own runner, `npm test` (= `node --test`). One file: `node --test tests/lesson.test.js`.
+  (`node --test tests/` doesn't work on Node 22.)
+- The owner develops in Firefox (Windows).
+
+## Code from BassFXGen
+
+- `vendor/bassfxgen/` holds files copied UNCHANGED from BassFXGen (effect data, rules, share links,
+  learn texts, drums, takes, A/B). Never edit them here: tests/vendor.test.js checks their SHA-256
+  against vendor/bassfxgen/SOURCE.json. Change them in BassFXGen, then copy again:
+  `node scripts/vendor-bassfxgen.mjs <path to a BassFXGen checkout>` (the list is scripts/vendor-files.json).
+- A later shared library (msplus-kit) will replace the pedal-format part of these copies.
+
+## Structure
+
+```
+index.html            the whole app; views by location.hash
+css/style.css         Editor look (palette and sizes from BassFXGen)
+js/main.js            start-up, routing between views
+vendor/bassfxgen/     copied BassFXGen files (see above)
+data/                 tracks and lessons
+scripts/              vendor-bassfxgen.mjs, vendor-files.json
+tests/                node tests
+precache.json         every file the app needs offline (tests/precache.test.js keeps it complete)
+```
+
+## Lesson content rules (copyright)
+
+- Exercises are written for this app: techniques, scales, arpeggios, common patterns and
+  grooves that teach a style's feel, in our own arrangements. Inspiration from existing
+  exercise books and sites is fine; copying their text or exact exercises is not.
+- Never: transcribed bass lines, riffs or tab of copyrighted songs (even short), lyrics,
+  recordings, or artist/brand names in exercise titles. Song names only as in BassFXGen's
+  song-tones.json ("for this tone, open this recipe").
+- Every exercise has `source` ("original" or "traditional") and `author`.
+- Effect and knob names stay as on the pedal (Zoom's PDFs). Knob meanings come from
+  BassFXGen's learn.json (paraphrased, never copied from Zoom).
+- The owner decided (2026-12-10) exercises don't need his approval before merge.
+
+## Decisions (2026-12-10)
+
+- Separate repo, MIT for code and lessons, name BassPractice.
+- Levels: beginner to early intermediate first.
+- Tab only (no standard notation, no notation library).
+- 4-string and 5-string bass in the MVP.
+- Practice streak is opt-in; minutes and goal days are always shown and never reset.
+- Guitar lessons not planned, not ruled out: keep the instrument a field, not an assumption.
+- Audio code (drums, takes, A/B) is copied from BassFXGen, not a separate package (yet).
