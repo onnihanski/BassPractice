@@ -26,7 +26,16 @@
       <div class="page"><h1>Today</h1><p class="empty">Your practice routine will show here.</p></div>
     </section>
     <section class="view" id="view-library" data-view="library" hidden>
-      <div class="page"><h1>Library</h1><p class="empty">Lessons are on their way.</p></div>
+      <div class="page"><h1>Library</h1><div id="library-list"></div></div>
+    </section>
+    <section class="view lesson" id="view-lesson" data-view="lesson" hidden>
+      <div class="lesson-head">
+        <p class="crumb"><a href="#library">Library</a> <span aria-hidden="true">›</span> <span id="lesson-track"></span></p>
+        <h1 id="lesson-title"></h1>
+        <p id="lesson-summary" class="muted"></p>
+      </div>
+      <div class="lane"><div id="tab-lane"></div></div>
+      <p class="lesson-missing empty" id="lesson-missing" hidden>This exercise doesn't exist (any more). <a href="#library">Open the library</a>.</p>
     </section>
     <section class="view" id="view-progress" data-view="progress" hidden>
       <div class="page"><h1>Progress</h1><p class="empty">Nothing logged yet.</p></div>

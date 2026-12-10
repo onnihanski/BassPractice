@@ -68,3 +68,39 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .brand-name { display: none; }
   .sections { order: 3; width: 100%; overflow-x: auto; }
 }
+
+/* --- Library --- */
+.track { padding: 18px 0; border-top: 1px solid var(--line); }
+.track h2 { font-size: 18px; }
+.ex-list { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+
+/* --- Exercise player --- */
+.lesson-head { padding: 16px 20px 6px; }
+.lesson-head h1 { font-size: 22px; letter-spacing: -0.01em; }
+.lesson-head p { margin: 2px 0 0; max-width: 80ch; }
+.crumb { color: var(--muted); font-size: 13px; }
+.crumb a { color: var(--muted); }
+.lane { padding: 10px 20px 14px; }
+.tab-svg { display: block; overflow: visible; }
+.tab-svg text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.t-string { stroke: #3a3c42; stroke-width: 1.2; }
+.t-beat { stroke: #26282d; stroke-dasharray: 2 4; }
+.t-bar { stroke: #55575e; stroke-width: 1.2; }
+.t-bar.end { stroke-width: 2.5; }
+.t-name { fill: var(--muted); font-size: 12px; }
+.t-barno { fill: var(--muted); font-size: 12px; cursor: pointer; }
+.t-barno:hover { fill: var(--text); }
+.t-hold { stroke: #6b6d73; stroke-width: 3; stroke-linecap: round; }
+.t-note rect { fill: var(--bg); }
+.t-note text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.t-note.ghost text, .t-note.dead text { fill: var(--muted); font-weight: 400; }
+.t-note.now text { fill: var(--accent); }
+.t-mark { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+.t-mark.accent { fill: var(--text); font-weight: 700; }
+.loop-box { fill: rgba(242, 180, 90, 0.07); stroke: rgba(242, 180, 90, 0.35); }
+.ph-line { stroke: var(--accent); stroke-width: 2; }
+.ph-step { fill: rgba(242, 180, 90, 0.12); }
+
+@media (max-width: 959px) {
+  .lesson-head, .lane { padding-inline: 12px; }
+}

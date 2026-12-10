@@ -43,6 +43,10 @@ js/main.js            start-up, routing between views
 js/route.js           which view a page address shows (pure, tested)
 js/lesson.js          exercise format: tab tokens → notes, checks (pure, tested); format described at the top
 js/catalog.js         tracks + exercises from data/, filters (pure, tested)
+js/tab-layout.js      tab lane layout: rows of bars, notes, holds, marks, playhead, loop boxes; tab as text (pure, tested)
+js/tab-view.js        draws the layout as SVG, moves playhead and loop box
+js/player-ui.js       exercise view (#l1/<id>)
+js/library-ui.js      Library view
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
 data/lessons/<track>.json  that track's exercises, in order
