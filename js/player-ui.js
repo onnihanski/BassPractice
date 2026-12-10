@@ -6,7 +6,7 @@ import { MIN_BPM, MAX_BPM, LEVELS, legendFor } from './lesson.js';
 import { clickBar, setLoopEnd, isWhole, tempoProgress } from './loop.js';
 import { GROOVES } from '../vendor/bassfxgen/js/drum-synth.js';
 import { trainerSteps, trainerPass, trainerLength, cleanTrainer, defaultTrainer } from './trainer.js';
-import { exerciseSettings, saveExerciseSettings } from './store.js';
+import { exerciseSettings, saveExerciseSettings, readJson, writeJson } from './store.js';
 import { showTone, updateToneTempo } from './tone-ui.js';
 
 let tab = null;
@@ -221,6 +221,7 @@ export function showLesson(catalog, id) {
   tab = null;
   if (!ex) return;
   document.title = `${ex.title} · BassPractice`;
+  writeJson('settings', { ...readJson('settings', {}), lastExercise: ex.id });
   $('lesson-track').textContent = `${track.title} · ${ex.number}`;
   $('lesson-title').textContent = ex.title;
   $('lesson-summary').textContent = ex.summary;

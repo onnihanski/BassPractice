@@ -55,7 +55,9 @@ js/player.js          Web Audio player: renders each pass just before it is due 
 js/schedule.js        pass timeline, playhead position, played time (pure, tested)
 js/pass-render.js     one pass as audio: demo bass + BassFXGen drums + count-in (pure, tested)
 js/bass-synth.js      demo bass: Karplus-Strong pluck per note, dead notes, ghost/accent/slap voices (pure, tested); a sketch, not a real bass
-js/library-ui.js      Library view
+js/library-ui.js      Library view: search, level, my bass (4/5-string, bpractice.settings.strings)
+js/routine.js         Today's routine: ~15 min from the tracks, same all day, unplayed first (pure, tested)
+js/today-ui.js        Today view: routine and Continue (bpractice.settings.lastExercise)
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
 data/lessons/<track>.json  that track's exercises, in order

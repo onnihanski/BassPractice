@@ -23,10 +23,38 @@
 
   <main>
     <section class="view" id="view-today" data-view="today" hidden>
-      <div class="page"><h1>Today</h1><p class="empty">Your practice routine will show here.</p></div>
+      <div class="page today">
+        <div class="page-head">
+          <h1>Today</h1>
+          <p class="muted" id="today-date"></p>
+        </div>
+        <div class="today-grid">
+          <section class="card routine">
+            <div class="card-head"><h2>Routine</h2><span class="muted small" id="routine-length"></span></div>
+            <ol class="routine-list" id="routine-list"></ol>
+            <p class="hint small">A new mix every day: exercises you haven't played come first, then the ones furthest from their target tempo.</p>
+          </section>
+          <section class="card" id="continue-card" hidden>
+            <div class="card-head"><h2>Continue</h2></div>
+            <a class="continue" id="continue-link" href="#"></a>
+          </section>
+        </div>
+      </div>
     </section>
     <section class="view" id="view-library" data-view="library" hidden>
-      <div class="page"><h1>Library</h1><div id="library-list"></div></div>
+      <div class="page">
+        <div class="page-head"><h1>Library</h1></div>
+        <form class="filters" id="filters" role="search" onsubmit="return false">
+          <label class="search"><span class="sr">Search exercises</span><input type="search" id="f-text" placeholder="Search: slap, muting, reggae…"></label>
+          <label><span class="sr">Level</span><select id="f-level"><option value="">All levels</option></select></label>
+          <div class="seg" role="radiogroup" aria-label="My bass">
+            <button type="button" role="radio" data-strings="4" aria-checked="true">4-string</button>
+            <button type="button" role="radio" data-strings="5" aria-checked="false">5-string</button>
+          </div>
+        </form>
+        <div id="library-list"></div>
+        <p class="empty" id="library-empty" hidden>No exercises match. <button type="button" class="link-button" id="f-clear">Clear the search</button></p>
+      </div>
     </section>
     <section class="view lesson" id="view-lesson" data-view="lesson" hidden>
       <div class="lesson-head">
