@@ -34,7 +34,10 @@
       "tips": [
         "Alternate your index and middle fingers, even when you repeat the same note.",
         "Let each note ring until the next one: no gaps, no overlap."
-      ]
+      ],
+      "recipes": {
+        "b2four": "v2/b2four/n=Clean%20Fingers/l=80/dynamic-compressor:5,1,50,80/sb-preamp-1:6,0,5,80"
+      }
     },
     {
       "id": "root-fifth-octave",
@@ -70,7 +73,10 @@
       "tips": [
         "Keep one hand shape for every chord: only the starting string and fret change.",
         "Mute the string you just left with your plucking finger when you move to a higher string."
-      ]
+      ],
+      "recipes": {
+        "b2four": "v2/b2four/n=Rock%20Roots/l=80/black-optical-compressor:40,50,50,75/ag-750:60,60,55,20,0,0,75,100"
+      }
     },
     {
       "id": "low-b-roots",
@@ -105,7 +111,10 @@
       "tips": [
         "Rest your thumb on the B string when you play higher strings, so it can't ring.",
         "Low notes sound slower: play them right on the beat, not after it."
-      ]
+      ],
+      "recipes": {
+        "b2four": "v2/b2four/n=Deep%20Clean/l=80/optical-compressor:4,55,45,75/sb-preamp-1:6,-1,4,80"
+      }
     }
   ]
 }

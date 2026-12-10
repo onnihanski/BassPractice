@@ -11,6 +11,7 @@
     "js/pedals.js": "a80631105784104f4e16c3fb2207a342ada2eb9ebe8eeb72e9b92c91aee11a07",
     "js/param-grid.js": "05daa4c8204e436494a65bf1655dad8331a213104308f219b30983ca2ba5199e",
     "js/random.js": "8f914dbb30705a4a786b4d9542a13a86f28aec20b39a9cfa6e1908ddda90dcf7",
+    "js/pedal-data.js": "8486da1d1e0dfacd5108d6377ef5fba894186ddf7ddc0f1076943ebdce01f35f",
     "js/learn.js": "f0dbd73ac648cd5d35fd6a5012f7929140f4b4991cabca7c26a19391f61c4d2c",
     "js/practice-tempo.js": "f0f15cd2337fca6fe48ad0496b18cce86b0921befabcd3f65db7f2ce95ecef1e",
     "js/drum-synth.js": "5a590b99d19b9906a06248c75f3d5e314f3fc648293df21fb568ef8d4b29816e",
