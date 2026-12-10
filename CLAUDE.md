@@ -47,6 +47,8 @@ js/tab-layout.js      tab lane layout: rows of bars, notes, holds, marks, playhe
 js/tab-view.js        draws the layout as SVG, moves playhead and loop box
 js/player-ui.js       exercise view (#l1/<id>): tab lane, inspector (Practice, About; tabs under 960 px) + transport (play, tempo, demo/drums/count-in, keys Space [ ])
 js/loop.js            loop bars: click/Shift-click a bar number, menus; tempo meter (pure, tested)
+js/trainer.js         speed trainer: tempo steps, which tempo a pass plays, length (pure, tested)
+js/store.js           localStorage with the bpractice. prefix, safely; per-exercise settings (key bpractice.exercises)
 js/player.js          Web Audio player: renders each pass just before it is due (tempo can change between passes)
 js/schedule.js        pass timeline, playhead position, played time (pure, tested)
 js/pass-render.js     one pass as audio: demo bass + BassFXGen drums + count-in (pure, tested)

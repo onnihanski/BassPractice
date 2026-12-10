@@ -5,15 +5,22 @@ import { renderPass } from './pass-render.js';
 import { MIN_BPM, MAX_BPM, LEVELS, legendFor } from './lesson.js';
 import { clickBar, setLoopEnd, isWhole, tempoProgress } from './loop.js';
 import { GROOVES } from '../vendor/bassfxgen/js/drum-synth.js';
+import { trainerSteps, trainerPass, trainerLength, cleanTrainer, defaultTrainer } from './trainer.js';
+import { exerciseSettings, saveExerciseSettings } from './store.js';
 
 let tab = null;
 let ex = null;
-const state = { bpm: 90, loop: [0, 0], demo: true, drums: true, countIn: true };
+const state = { bpm: 90, loop: [0, 0], demo: true, drums: true, countIn: true, trainerOn: false, trainer: null };
 const $ = (id) => document.getElementById(id);
 
 const player = createPlayer({
   nextPass(index) {
     if (!ex) return null;
+    if (state.trainerOn) {
+      const t = trainerPass(state.trainer, index);
+      const countIn = (index === 0 && state.countIn) || (t.newTempo && state.trainer.countEach);
+      return { bpm: t.bpm, from: state.loop[0], to: state.loop[1], countIn };
+    }
     return { bpm: state.bpm, from: state.loop[0], to: state.loop[1], countIn: index === 0 && state.countIn };
   },
   render(pass, sampleRate) {
@@ -24,20 +31,78 @@ const player = createPlayer({
 
 const clampBpm = (v) => Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(v)));
 
-function setBpm(value) {
+function setBpm(value, { fromTrainer = false } = {}) {
+  if (!fromTrainer && state.trainerOn && player.playing) setTrainerOn(false);
   state.bpm = clampBpm(Number(value) || state.bpm);
   $('bpm').value = state.bpm;
-  status(player.playing ? `${state.bpm} BPM from the next time round` : '');
+  if (!fromTrainer) status(player.playing ? `${state.bpm} BPM from the next time round` : '');
   showTempo();
 }
+
+// --- Speed trainer ---
+function setTrainerOn(on) {
+  state.trainerOn = on;
+  $('trainer-on').checked = on;
+  $('trainer-fields').hidden = !on;
+  $('ladder').hidden = !on;
+  $('trainer-summary').hidden = !on;
+  saveExerciseSettings(ex.id, { trainerOn: on });
+  if (on && !player.playing) setBpm(state.trainer.start, { fromTrainer: true });
+  if (!on && player.playing) status('Speed trainer off: the tempo stays where it is');
+  drawLadder(null);
+  showTempo();
+}
+
+function readTrainerFields() {
+  state.trainer = cleanTrainer({
+    start: $('tr-start').value, target: $('tr-target').value, step: $('tr-step').value,
+    reps: $('tr-reps').value, countEach: $('tr-count').checked,
+  }, defaultTrainer(ex));
+  fillTrainerFields();
+  saveExerciseSettings(ex.id, { trainer: state.trainer });
+  showTempo();
+  if (!player.playing) setBpm(state.trainer.start, { fromTrainer: true });
+  else status('New trainer settings start with the next Play');
+}
+
+function fillTrainerFields() {
+  const t = state.trainer;
+  $('tr-start').value = t.start;
+  $('tr-target').value = t.target;
+  $('tr-step').value = t.step;
+  $('tr-reps').value = t.reps;
+  $('tr-count').checked = t.countEach;
+  const { passes, seconds } = trainerLength(t, state.loop[1] - state.loop[0] + 1);
+  const steps = trainerSteps(t).length;
+  $('trainer-summary').textContent = `${steps} tempo${steps > 1 ? 's' : ''}, ${passes} times round, about ${Math.max(1, Math.round(seconds / 60))} min. Then it keeps playing at ${t.target}.`;
+  drawLadder(null);
+}
+
+// One bar per tempo: done, now, still to come.
+function drawLadder(stepIndex) {
+  if (!state.trainer) return;
+  const steps = trainerSteps(state.trainer);
+  const lo = Math.min(...steps) - 10;
+  const hi = Math.max(...steps);
+  $('ladder').replaceChildren(...steps.map((bpm, i) => {
+    const bar = document.createElement('i');
+    bar.style.height = `${Math.round(25 + (75 * (bpm - lo)) / Math.max(1, hi - lo))}%`;
+    if (stepIndex !== null && i < stepIndex) bar.className = 'done';
+    if (i === stepIndex) bar.className = 'now';
+    bar.title = `${bpm} BPM`;
+    return bar;
+  }));
+}
+
 
 function status(text) { $('t-status').textContent = text; }
 
 function showTempo() {
   if (!ex) return;
-  $('tempo-range').textContent = ex.tempo.start === ex.tempo.target
-    ? `${ex.tempo.target} BPM` : `${ex.tempo.start} → ${ex.tempo.target} BPM`;
-  $('tempo-meter').style.width = `${Math.round(tempoProgress(ex.tempo, state.bpm) * 100)}%`;
+  const tempo = state.trainerOn && state.trainer ? state.trainer : ex.tempo;
+  $('tempo-range').textContent = tempo.start === tempo.target
+    ? `${tempo.target} BPM` : `${tempo.start} → ${tempo.target} BPM`;
+  $('tempo-meter').style.width = `${Math.round(tempoProgress(tempo, state.bpm) * 100)}%`;
 }
 
 function setLoop(loop) {
@@ -46,6 +111,7 @@ function setLoop(loop) {
   $('loop-to').value = loop[1];
   $('loop-all').disabled = isWhole(loop, ex.bars.length);
   tab?.setLoop(isWhole(loop, ex.bars.length) ? null : loop[0], loop[1]);
+  if (state.trainer) fillTrainerFields();
   if (player.playing) status(isWhole(loop, ex.bars.length) ? 'Whole exercise from the next time round' : `Looping bars ${loop[0] + 1}–${loop[1] + 1} from the next time round`);
 }
 
@@ -74,11 +140,13 @@ function showPlaying(on) {
   $('play').classList.toggle('on', on);
   if (!on) tab?.setPlayhead(null);
   if (!on) status('');
+  if (!on) { ladderShown = null; drawLadder(null); }
 }
 
 async function togglePlay() {
   if (!ex) return;
   if (player.playing) return player.stop();
+  if (state.trainerOn) setBpm(state.trainer.start, { fromTrainer: true });
   try {
     await player.start(ex.steps ?? 16);
     showPlaying(true);
@@ -88,10 +156,23 @@ async function togglePlay() {
   }
 }
 
+let ladderShown = null;
+function drawLadderOnce(i) {
+  if (ladderShown === i) return;
+  ladderShown = i;
+  drawLadder(i);
+}
+
 function follow() {
   if (!player.playing) return;
   const pos = player.position();
   if (pos) {
+    if (pos.entry.bpm !== state.bpm) setBpm(pos.entry.bpm, { fromTrainer: true });
+    if (state.trainerOn) {
+      const t = trainerPass(state.trainer, pos.entry.index);
+      drawLadderOnce(t.stepIndex);
+      if (!pos.inCountIn) status(t.reached ? `Target reached: ${t.bpm} BPM` : `${t.bpm} BPM · time ${t.rep} of ${state.trainer.reps}`);
+    }
     tab?.setPlayhead(pos.inCountIn ? null : pos.step);
     if (pos.inCountIn) status(`Count-in ${pos.beat}`);
     else if ($('t-status').textContent.startsWith('Count-in')) status('');
@@ -111,6 +192,8 @@ function bind() {
   $('loop-to').addEventListener('change', (e) => setLoop(setLoopEnd(state.loop, 'to', Number(e.target.value))));
   $('loop-all').addEventListener('click', () => setLoop([0, ex.bars.length - 1]));
   for (const t of document.querySelectorAll('.insp-tabs [role=tab]')) t.addEventListener('click', () => selectPanel(t.id));
+  $('trainer-on').addEventListener('change', (e) => setTrainerOn(e.target.checked));
+  for (const id of ['tr-start', 'tr-target', 'tr-step', 'tr-reps', 'tr-count']) $(id).addEventListener('change', readTrainerFields);
   document.addEventListener('keydown', (e) => {
     if (!ex || $('view-lesson').hidden) return;
     if (e.target.closest('input, select, textarea') && e.key !== 'Escape') return;
@@ -141,12 +224,16 @@ export function showLesson(catalog, id) {
   $('lesson-summary').textContent = ex.summary;
   $('inspector').hidden = false;
   fillAbout();
+  const saved = exerciseSettings(ex.id);
+  state.trainer = cleanTrainer(saved.trainer, defaultTrainer(ex));
   setBpm(ex.tempo.start);
   $('drums-on').disabled = !ex.drums;
   tab = mountTab($('tab-lane'), ex, {
     onBar: (bar, e) => setLoop(clickBar(state.loop, bar, ex.bars.length, e.shiftKey)),
   });
   setLoop([0, ex.bars.length - 1]);
+  fillTrainerFields();
+  setTrainerOn(!!saved.trainerOn);
 }
 
 export function leaveLesson() {

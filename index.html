@@ -53,6 +53,18 @@
           </div>
           <p class="hint small"><span class="wide-only">Click a bar number to loop that bar, Shift-click to loop up to it. Keys: Space play, [ ] tempo, L whole exercise.</span><span class="narrow-only">Tap a bar number to loop that bar.</span></p>
           <div class="row"><span>Drums</span><b id="drum-name"></b></div>
+          <div class="trainer">
+            <label class="switch"><input type="checkbox" id="trainer-on"> <b>Speed trainer</b></label>
+            <div class="trainer-fields" id="trainer-fields">
+              <label>From <input type="number" id="tr-start" min="40" max="250" inputmode="numeric"></label>
+              <label>to <input type="number" id="tr-target" min="40" max="250" inputmode="numeric"></label>
+              <label>step <input type="number" id="tr-step" min="1" max="20" inputmode="numeric"></label>
+              <label>times <input type="number" id="tr-reps" min="1" max="16" inputmode="numeric"></label>
+              <label class="switch"><input type="checkbox" id="tr-count"> Count in at each new tempo</label>
+            </div>
+            <div class="ladder" id="ladder" aria-hidden="true"></div>
+            <p class="hint small" id="trainer-summary"></p>
+          </div>
         </section>
         <section class="insp-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
           <h2>About</h2>
