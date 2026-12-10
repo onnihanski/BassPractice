@@ -2,7 +2,9 @@
 // exercises that suit it. Pure, no DOM.
 //
 // An exercise suits a recipe when it teaches an effect type the recipe uses (`learn`,
-// worth 3) or its own recipe shares effects (2 each) or effect types (1 each) with it.
+// worth 4 each) or its own recipe shares effects or effect types with it. Shared
+// effects count by how rare they are among the exercises (log N/n), so a compressor
+// that half the exercises use counts for little and an octaver for a lot.
 import { PEDALS } from '../vendor/bassfxgen/js/pedals.js';
 import { decodeRecipe } from '../vendor/bassfxgen/js/share-link.js';
 
@@ -39,23 +41,25 @@ export function readToneLink(link, effects) {
 export function matchExercises(catalog, recipe, effectsById, { limit = 6 } = {}) {
   const slots = recipe.slots.filter((s) => !s.off);
   const ids = new Set(slots.map((s) => s.effectId));
-  const cats = new Set(slots.map((s) => effectsById.get(s.effectId)?.category).filter(Boolean));
+  const catOf = (id) => effectsById.get(id)?.category;
+  const cats = new Set(slots.map((s) => catOf(s.effectId)).filter(Boolean));
+  const all = catalog.tracks.flatMap((t) => t.exercises).map((ex) => {
+    const theirs = [...new Set(linkEffectIds(exerciseLink(ex, recipe.pedal)))];
+    return { ex, theirs, theirCats: [...new Set(theirs.map(catOf).filter(Boolean))] };
+  });
+  const count = (key, list) => all.filter((a) => a[list].includes(key)).length;
+  const weight = (key, list) => Math.log((all.length + 1) / (count(key, list) + 1));
   const out = [];
-  for (const ex of catalog.tracks.flatMap((t) => t.exercises)) {
+  for (const { ex, theirs, theirCats } of all) {
     let score = 0;
     const reasons = [];
     const taught = (ex.learn ?? []).filter((c) => cats.has(c));
-    if (taught.length) { score += 3 * taught.length; reasons.push(`Teaches ${taught.join(' and ')}`); }
-    const theirs = linkEffectIds(exerciseLink(ex, recipe.pedal));
-    const shared = [...new Set(theirs.filter((id) => ids.has(id)))];
-    if (shared.length) {
-      score += 2 * shared.length;
-      reasons.push(`Uses ${shared.map((id) => effectsById.get(id)?.name ?? id).join(', ')}`);
-    }
-    const theirCats = new Set(theirs.map((id) => effectsById.get(id)?.category).filter(Boolean));
-    const sameType = [...theirCats].filter((c) => cats.has(c) && !taught.includes(c));
-    score += sameType.length;
-    if (score > 0) out.push({ exercise: ex, score, reasons });
+    if (taught.length) { score += 4 * taught.length; reasons.push(`Teaches ${taught.join(' and ')}`); }
+    const shared = theirs.filter((id) => ids.has(id));
+    for (const id of shared) score += weight(id, 'theirs');
+    if (shared.length) reasons.push(`Uses ${shared.map((id) => effectsById.get(id)?.name ?? id).join(', ')}`);
+    for (const c of theirCats) if (cats.has(c) && !taught.includes(c)) score += 0.5 * weight(c, 'theirCats');
+    if (score > 0.05) out.push({ exercise: ex, score, reasons });
   }
   out.sort((a, b) => b.score - a.score || a.exercise.level - b.exercise.level);
   return out.slice(0, limit);

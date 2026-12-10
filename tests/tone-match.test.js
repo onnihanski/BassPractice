@@ -39,3 +39,9 @@ test('guitar and broken links are refused with a sentence', () => {
   assert.match(readToneLink('v2/nope/x:1', effects).error, /not a BassFXGen/);
   assert.ok(readToneLink('v2/b2four/no-such-effect:1', effects).error);
 });
+
+test('a common effect counts for less than the effect type an exercise teaches', () => {
+  const { recipe } = readToneLink('v2/b2four/dynamic-compressor:6,1,61,68/te400smx:2,4.5,-2.5,4,14,0,67,100', effects);
+  const found = matchExercises(cat, recipe, effects.b2four);
+  assert.equal(found[0].exercise.id, 'tone-compressor');
+});
