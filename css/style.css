@@ -104,3 +104,24 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 @media (max-width: 959px) {
   .lesson-head, .lane { padding-inline: 12px; }
 }
+
+/* --- Transport: play, tempo, demo/drums --- */
+.view.lesson { min-height: calc(100vh - 57px); }
+.view.lesson .lane { flex: 1 0 auto; }
+.transport { position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 20px; border-top: 1px solid var(--line); background: var(--bg); }
+.transport .play { min-width: 96px; min-height: 44px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 700; }
+.transport .play.on { background: var(--accent); color: var(--accent-text); }
+.t-group { display: flex; align-items: center; gap: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+.tempo button { min-width: 40px; padding: 0; font-size: 18px; }
+.bpm { display: inline-flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 13px; }
+.bpm input { width: 3.6em; padding: 4px 6px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.bpm input::-webkit-inner-spin-button, .bpm input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.switch { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.switch input { min-height: 0; width: 1.05em; height: 1.05em; accent-color: var(--text); }
+.t-status { flex: 1 1 12em; margin: 0; color: var(--muted); font-size: 13px; text-align: right; }
+
+@media (max-width: 959px) {
+  .transport { padding: 8px 12px; gap: 8px 12px; }
+  .t-group { padding-left: 0; border-left: 0; }
+  .t-status { flex-basis: 100%; text-align: left; }
+}
