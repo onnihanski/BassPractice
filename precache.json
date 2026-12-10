@@ -25,6 +25,8 @@
     "js/store.js",
     "js/tab-layout.js",
     "js/tab-view.js",
+    "js/takes-ui.js",
+    "js/takes.js",
     "js/today-ui.js",
     "js/tone-ui.js",
     "js/tone.js",

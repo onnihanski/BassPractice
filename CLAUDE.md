@@ -61,6 +61,8 @@ js/today-ui.js        Today view: routine and Continue (bpractice.settings.lastE
 js/log.js             practice log: time per day/exercise, best clean BPM + history, goal, opt-in streak, backup merge (pure, tested)
 js/practice-store.js  log in localStorage (bpractice.log, bpractice.progress, settings goal/streak); fires "bp-log"
 js/progress-ui.js     Today's Practice card and the Progress view (figures, 30 days, exercises, settings, backup file)
+js/takes.js           takes: input ch 0 + drums/count-in ch 1 into BassFXGen's worklet, aligned by the latency offset (typed or browser estimate), WAV in memory
+js/takes-ui.js        Takes view: list, download, delete, A/B of two takes at matched loudness (blind option), input and offset settings
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
 data/lessons/<track>.json  that track's exercises, in order

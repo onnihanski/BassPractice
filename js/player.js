@@ -111,6 +111,15 @@ export function createPlayer({ nextPass, render, onPass, onStop }) {
     position() {
       return timer ? positionAt(timeline, heardTime(), stepsPerBar) : null;
     },
+    // Connects the drums and count-in (what you play along to) to `node` as well.
+    tapBacking(node) {
+      ensureContext();
+      gains.drums.connect(node);
+      gains.count.connect(node);
+    },
+    untapBacking(node) {
+      try { gains.drums.disconnect(node); gains.count.disconnect(node); } catch { /* not connected */ }
+    },
     setLevel(name, value) {
       levels[name] = value;
       const node = name === 'master' ? master : gains[name];
