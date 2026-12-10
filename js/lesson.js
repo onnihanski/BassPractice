@@ -155,3 +155,22 @@ export function checkExercise(ex, known = {}) {
 export function needsFiveString(exercise) {
   return readNotes(exercise).some((n) => n.string === 'B');
 }
+
+// What the signs in the tab mean, for the legend under an exercise.
+export const LEGEND = [
+  { key: 'hold', sign: '—', text: 'the note rings this long' },
+  { key: 'dead', sign: 'x', text: 'dead note: fretting fingers rest on the string, pluck for a click' },
+  { key: 'ghost', sign: '(3)', text: 'ghost note: very soft' },
+  { key: 'accent', sign: '>', text: 'accent: play it louder' },
+  { key: 'hammer', sign: 'h', text: 'hammer-on: sound the note with the fretting finger only' },
+  { key: 'pull', sign: 'p', text: 'pull-off: pull the finger off to sound the lower note' },
+  { key: 'slide', sign: '/', text: 'slide into the note' },
+  { key: 'thumb', sign: 'T', text: 'slap with the side of the thumb' },
+  { key: 'pop', sign: 'P', text: 'pop: pull the string up with a finger so it snaps' },
+];
+
+// The legend entries an exercise needs.
+export function legendFor(exercise) {
+  const notes = readNotes(exercise);
+  return LEGEND.filter(({ key }) => (key === 'hold' ? notes.some((n) => n.length > 1) : notes.some((n) => n[key])));
+}

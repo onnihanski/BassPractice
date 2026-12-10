@@ -35,6 +35,34 @@
         <p id="lesson-summary" class="muted"></p>
       </div>
       <div class="lane"><div id="tab-lane"></div></div>
+      <div class="inspector" id="inspector">
+        <div class="insp-tabs" role="tablist" aria-label="Exercise panels">
+          <button type="button" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="true">Practice</button>
+          <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false">About</button>
+        </div>
+        <section class="insp-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
+          <h2>Practice</h2>
+          <div class="row"><span>Tempo</span><b id="tempo-range"></b></div>
+          <div class="meter" aria-hidden="true"><i id="tempo-meter"></i></div>
+          <div class="loop-row">
+            <span>Loop bars</span>
+            <label><span class="sr">From bar</span><select id="loop-from"></select></label>
+            <span class="muted">to</span>
+            <label><span class="sr">To bar</span><select id="loop-to"></select></label>
+            <button type="button" id="loop-all" aria-keyshortcuts="L">All</button>
+          </div>
+          <p class="hint small"><span class="wide-only">Click a bar number to loop that bar, Shift-click to loop up to it. Keys: Space play, [ ] tempo, L whole exercise.</span><span class="narrow-only">Tap a bar number to loop that bar.</span></p>
+          <div class="row"><span>Drums</span><b id="drum-name"></b></div>
+        </section>
+        <section class="insp-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+          <h2>About</h2>
+          <div class="row"><span>Level</span><b id="about-level"></b></div>
+          <div class="row"><span>Bass</span><b id="about-strings"></b></div>
+          <div class="row"><span>Focus</span><b id="about-focus"></b></div>
+          <ul class="tips" id="about-tips"></ul>
+          <dl class="legend" id="about-legend"></dl>
+        </section>
+      </div>
       <div class="transport" id="transport">
         <button type="button" class="play" id="play" aria-keyshortcuts="Space">Play</button>
         <div class="t-group tempo">

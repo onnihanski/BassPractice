@@ -97,7 +97,7 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .t-note.now text { fill: var(--accent); }
 .t-mark { fill: var(--muted); font-size: 12px; text-anchor: middle; }
 .t-mark.accent { fill: var(--text); font-weight: 700; }
-.loop-box { fill: rgba(242, 180, 90, 0.07); stroke: rgba(242, 180, 90, 0.35); }
+.loop-box { fill: none; stroke: rgba(242, 180, 90, 0.7); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .ph-line { stroke: var(--accent); stroke-width: 2; }
 .ph-step { fill: rgba(242, 180, 90, 0.12); }
 
@@ -125,3 +125,37 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .t-group { padding-left: 0; border-left: 0; }
   .t-status { flex-basis: 100%; text-align: left; }
 }
+
+/* --- Inspector under the lane --- */
+.inspector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); background: var(--surface); }
+.insp-tabs { display: none; }
+.insp-panel { padding: 12px 20px 16px; border-right: 1px solid var(--line); }
+.insp-panel:last-child { border-right: 0; }
+.insp-panel h2 { margin-bottom: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
+.row > span { color: var(--muted); }
+.row b { text-align: right; font-variant-numeric: tabular-nums; }
+.meter { height: 6px; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--field); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width 0.2s; }
+.loop-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0; font-size: 14px; }
+.loop-row > span:first-child { color: var(--muted); margin-right: auto; }
+.loop-row select { min-height: 36px; padding: 2px 8px; }
+.loop-row button { min-height: 36px; padding: 2px 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tips { margin: 8px 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
+.legend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.legend dt { color: var(--text); font-weight: 700; text-align: center; }
+.legend dd { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
+
+@media (max-width: 959px) {
+  .inspector { display: block; }
+  .insp-tabs { display: flex; gap: 20px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .insp-tabs button { min-height: 40px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+  .insp-tabs [aria-selected="true"] { color: var(--text); border-bottom-color: var(--text); }
+  .insp-panel { display: none; padding: 10px 12px 14px; border-right: 0; }
+  .insp-panel h2 { display: none; }
+  .inspector[data-panel="practice"] #panel-practice, .inspector[data-panel="about"] #panel-about { display: block; }
+}
+.narrow-only { display: none; }
+@media (max-width: 959px) { .wide-only { display: none; } .narrow-only { display: inline; } }
