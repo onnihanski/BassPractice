@@ -58,6 +58,9 @@ js/bass-synth.js      demo bass: Karplus-Strong pluck per note, dead notes, ghos
 js/library-ui.js      Library view: search, level, my bass (4/5-string, bpractice.settings.strings)
 js/routine.js         Today's routine: ~15 min from the tracks, same all day, unplayed first (pure, tested)
 js/today-ui.js        Today view: routine and Continue (bpractice.settings.lastExercise)
+js/log.js             practice log: time per day/exercise, best clean BPM + history, goal, opt-in streak, backup merge (pure, tested)
+js/practice-store.js  log in localStorage (bpractice.log, bpractice.progress, settings goal/streak); fires "bp-log"
+js/progress-ui.js     Today's Practice card and the Progress view (figures, 30 days, exercises, settings, backup file)
 vendor/bassfxgen/     copied BassFXGen files (see above)
 data/tracks.json      tracks in Library order
 data/lessons/<track>.json  that track's exercises, in order

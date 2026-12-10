@@ -34,10 +34,19 @@
             <ol class="routine-list" id="routine-list"></ol>
             <p class="hint small">A new mix every day: exercises you haven't played come first, then the ones furthest from their target tempo.</p>
           </section>
+          <div class="today-side">
+          <section class="card practice-card">
+            <div class="card-head"><h2>Practice</h2><a class="small" href="#progress">Progress</a></div>
+            <p class="big"><b id="today-minutes">0 min</b> <span class="muted">of <span id="today-goal"></span> today</span></p>
+            <div class="meter" aria-hidden="true"><i id="today-meter"></i></div>
+            <div class="days" id="today-days" aria-label="Last 14 days"></div>
+            <p class="muted small" id="today-summary"></p>
+          </section>
           <section class="card" id="continue-card" hidden>
             <div class="card-head"><h2>Continue</h2></div>
             <a class="continue" id="continue-link" href="#"></a>
           </section>
+          </div>
         </div>
       </div>
     </section>
@@ -72,6 +81,7 @@
         <section class="insp-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
           <h2>Practice</h2>
           <div class="row"><span>Tempo</span><b id="tempo-range"></b></div>
+          <div class="row"><span>Best clean</span><b id="best-clean">–</b></div>
           <div class="meter" aria-hidden="true"><i id="tempo-meter"></i></div>
           <div class="loop-row">
             <span>Loop bars</span>
@@ -126,12 +136,36 @@
           <label class="switch"><input type="checkbox" id="drums-on" checked> Drums</label>
           <label class="switch"><input type="checkbox" id="countin-on" checked> Count-in</label>
         </div>
+        <button type="button" id="clean" class="clean" title="Save this tempo as one you can play cleanly">I played it clean</button>
         <p class="t-status" id="t-status" aria-live="polite"></p>
       </div>
       <p class="lesson-missing empty" id="lesson-missing" hidden>This exercise doesn't exist (any more). <a href="#library">Open the library</a>.</p>
     </section>
     <section class="view" id="view-progress" data-view="progress" hidden>
-      <div class="page"><h1>Progress</h1><p class="empty">Nothing logged yet.</p></div>
+      <div class="page">
+        <div class="page-head"><h1>Progress</h1></div>
+        <div class="figures" id="figures"></div>
+        <section class="card">
+          <div class="card-head"><h2>Last 30 days</h2><span class="muted small" id="month-note"></span></div>
+          <div class="days wide" id="progress-days" aria-label="Practice in the last 30 days"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Exercises</h2><span class="muted small">Best clean tempo against the target</span></div>
+          <ol class="prog-list" id="prog-list"></ol>
+          <p class="empty" id="prog-empty">Nothing yet. Play an exercise and press <b>I played it clean</b> when you get through it without mistakes.</p>
+        </section>
+        <section class="card settings">
+          <div class="card-head"><h2>Settings</h2></div>
+          <label class="set-row">Daily goal <select id="goal"></select></label>
+          <label class="switch set-row"><input type="checkbox" id="streak-on"> Show a streak (days in a row that met the goal)</label>
+          <div class="set-row backup">
+            <span>Backup of your log, bests and settings</span>
+            <button type="button" id="backup-save">Download backup</button>
+            <label class="file-button"><input type="file" id="backup-load" accept="application/json,.json"> Restore…</label>
+          </div>
+          <p class="hint small" id="backup-status" aria-live="polite">Everything is saved in this browser only. A backup file moves it to another browser or device; restoring merges, nothing is lost.</p>
+        </section>
+      </div>
     </section>
     <section class="view" id="view-takes" data-view="takes" hidden>
       <div class="page"><h1>Takes</h1><p class="empty">No takes yet.</p></div>
