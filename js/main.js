@@ -4,6 +4,7 @@ import { viewFor } from './route.js';
 import { loadCatalog } from './catalog.js';
 import { renderLibrary } from './library-ui.js';
 import { showLesson, leaveLesson } from './player-ui.js';
+import { renderToday } from './today-ui.js';
 
 const fetchJson = async (path) => {
   const res = await fetch(path);
@@ -24,6 +25,7 @@ function show() {
   }
   if (current === 'lesson' && route.view !== 'lesson') leaveLesson();
   if (route.view === 'lesson') showLesson(catalog, route.id);
+  if (route.view === 'today') renderToday(catalog);
   if (route.view !== 'lesson') window.scrollTo(0, 0);
   current = route.view;
 }
@@ -31,4 +33,5 @@ function show() {
 catalog = await loadCatalog(fetchJson);
 renderLibrary(catalog);
 window.addEventListener('hashchange', show);
+document.addEventListener('bp-settings', () => { if (current === 'today') renderToday(catalog); });
 show();
