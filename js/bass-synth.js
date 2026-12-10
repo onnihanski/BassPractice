@@ -87,7 +87,8 @@ export function renderBass(notes, { from, to, stepsPerBar, bpm, sampleRate: sr, 
     const length = Math.min(end - start, Math.round(note.length * stepSeconds * sr));
     pluck(out, start, f0, length, sr, voice, i + 1);
   });
-  for (let i = 0; i < out.length; i++) out[i] *= 0.24;
+  // Soft limit so double stops never clip: almost linear below 0.5.
+  for (let i = 0; i < out.length; i++) out[i] = 0.9 * Math.tanh((out[i] * 0.24) / 0.9);
   return out;
 }
 

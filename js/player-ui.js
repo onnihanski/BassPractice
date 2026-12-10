@@ -120,6 +120,24 @@ function setLoop(loop) {
   if (player.playing) status(isWhole(loop, ex.bars.length) ? 'Whole exercise from the next time round' : `Looping bars ${loop[0] + 1}–${loop[1] + 1} from the next time round`);
 }
 
+// The effect types an exercise teaches, explained with BassFXGen's learn.json texts.
+let learnData = null;
+async function showLearn(exercise) {
+  const box = $('about-learn');
+  box.hidden = true;
+  if (!exercise.learn?.length) return;
+  try {
+    learnData ??= await (await fetch('vendor/bassfxgen/data/learn.json')).json();
+  } catch { return; }
+  if (exercise !== ex) return;
+  const parts = exercise.learn.filter((c) => learnData.categories?.[c]).flatMap((c) => [
+    Object.assign(document.createElement('h4'), { textContent: c }),
+    Object.assign(document.createElement('p'), { textContent: learnData.categories[c].text }),
+  ]);
+  box.replaceChildren(...parts);
+  box.hidden = parts.length === 0;
+}
+
 function fillAbout() {
   $('about-level').textContent = LEVELS[ex.level];
   $('about-strings').textContent = ex.strings === 5 ? '5-string' : '4- or 5-string';
@@ -129,6 +147,7 @@ function fillAbout() {
     Object.assign(document.createElement('dt'), { textContent: l.sign }),
     Object.assign(document.createElement('dd'), { textContent: l.text }),
   ]));
+  showLearn(ex);
   $('drum-name').textContent = GROOVES.find((g) => g.id === ex.drums)?.label ?? 'none';
   const options = ex.bars.map((_, i) => Object.assign(document.createElement('option'), { value: i, textContent: i + 1 }));
   $('loop-from').replaceChildren(...options.map((o) => o.cloneNode(true)));

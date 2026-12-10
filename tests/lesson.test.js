@@ -88,7 +88,7 @@ test('filters: level, 4-string only, words', () => {
   assert.ok(filterExercises(cat, { strings: 4 }).every((e) => e.strings === 4));
   assert.ok(filterExercises(cat, { strings: 5 }).some((e) => e.strings === 5));
   assert.ok(filterExercises(cat, { level: 1 }).every((e) => e.level === 1));
-  assert.deepEqual(filterExercises(cat, { text: 'low B' }).map((e) => e.id), ['low-b-roots']);
+  assert.deepEqual(filterExercises(cat, { text: 'one drop' }).map((e) => e.id), ['one-drop-reggae']);
 });
 
 import { legendFor } from '../js/lesson.js';

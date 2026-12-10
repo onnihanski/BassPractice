@@ -99,8 +99,8 @@ export function checkExercise(ex, known = {}) {
 
   const steps = ex.steps ?? 16;
   if (!STEP_COUNTS.includes(steps)) err(`steps must be one of ${STEP_COUNTS.join(', ')}`);
-  if (!Array.isArray(ex.bars) || ex.bars.length < 1 || ex.bars.length > 8) {
-    err('bars must be a list of 1-8 bars');
+  if (!Array.isArray(ex.bars) || ex.bars.length < 1 || ex.bars.length > 12) {
+    err('bars must be a list of 1-12 bars');
   } else {
     const strings = TUNINGS[ex.strings] ?? TUNINGS[5];
     let anyNote = false;
@@ -142,6 +142,10 @@ export function checkExercise(ex, known = {}) {
       if (known.pedals && !known.pedals.includes(pedal)) err(`recipes: unknown pedal ${pedal}`);
       if (typeof link !== 'string' || !link.startsWith(`v2/${pedal}/`)) err(`recipes.${pedal} must be a v2 link for ${pedal}`);
     }
+  }
+  if (ex.learn !== undefined) {
+    if (!Array.isArray(ex.learn)) err('learn must be a list of effect categories');
+    else if (known.learn) for (const c of ex.learn) if (!known.learn.includes(c)) err(`learn: unknown effect category ${c}`);
   }
   for (const key of ['focus', 'tips']) {
     if (ex[key] !== undefined && (!Array.isArray(ex[key]) || ex[key].some((s) => typeof s !== 'string' || !s.trim()))) {

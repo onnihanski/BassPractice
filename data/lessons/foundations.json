@@ -40,6 +40,82 @@
       }
     },
     {
+      "id": "finger-alternation-eighths",
+      "title": "Alternate fingers in eighths",
+      "summary": "Eighth notes on open strings, crossing from string to string without breaking the index-middle alternation.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E0 E0 E0 E0 A0 A0 A0 A0",
+        "D0 D0 D0 D0 G0 G0 G0 G0",
+        "G0 G0 D0 D0 A0 A0 E0 E0",
+        "E0 A0 D0 G0 D0 A0 E0 ."
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 120,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS1",
+      "recipes": {
+        "b2four": "v2/b2four/n=Clean%20Fingers/l=80/dynamic-compressor:5,1,50,80/sb-preamp-1:6,0,5,80"
+      },
+      "focus": [
+        "alternation",
+        "string crossing"
+      ],
+      "tips": [
+        "Never use the same finger twice in a row, even when you move to another string.",
+        "Rest your thumb on the E string (or the pickup) so it mutes the low string when you play higher ones."
+      ]
+    },
+    {
+      "id": "muting-rests",
+      "title": "Stop the note: rests and muting",
+      "summary": "A note, then silence. Lift the fretting finger or touch the string with the plucking finger exactly where the rest starts.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E3 - . . E3 . E3 .",
+        "A3 - . . A3 . A3 .",
+        "A5 - . . A5 . A5 .",
+        "E3 - . . E3 . A5 ."
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 110,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS2",
+      "recipes": {
+        "b2four": "v2/b2four/n=Short%20Notes/l=80/dynamic-compressor:6,1,50,80/sb-preamp-1:6,1,4,80"
+      },
+      "focus": [
+        "note length",
+        "muting"
+      ],
+      "tips": [
+        "Ease off the fretting pressure to stop a fretted note: keep the finger on the string, just stop pressing.",
+        "The rests are part of the groove. Count them as firmly as the notes."
+      ]
+    },
+    {
       "id": "root-fifth-octave",
       "title": "Root, fifth, octave",
       "summary": "The shape behind countless bass lines: root, fifth and octave over A, D and E, in eighth notes. The last note leads back to the start.",
@@ -77,6 +153,168 @@
       "recipes": {
         "b2four": "v2/b2four/n=Rock%20Roots/l=80/black-optical-compressor:40,50,50,75/ag-750:60,60,55,20,0,0,75,100"
       }
+    },
+    {
+      "id": "major-scale-g",
+      "title": "Major scale, one octave",
+      "summary": "G major up and down in one position, one finger per fret. The scale every other shape in these lessons comes from.",
+      "level": 1,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E3 - E5 - A2 - A3 -",
+        "A5 - D2 - D4 - D5 -",
+        "D5 - D4 - D2 - A5 -",
+        "A3 - A2 - E5 - E3 -"
+      ],
+      "tempo": {
+        "start": 60,
+        "target": 100,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "click",
+      "rhythm": "METRO4",
+      "recipes": {
+        "b2four": "v2/b2four/n=Warm%20Scale/l=80/black-optical-compressor:40,50,50,75/sb-preamp-1:6,0,4,80"
+      },
+      "focus": [
+        "one finger per fret",
+        "even notes"
+      ],
+      "tips": [
+        "Put your first finger on fret 2 and keep it there: each finger covers one fret, so the hand hardly moves.",
+        "Say the note names as you play: G A B C D E F# G."
+      ]
+    },
+    {
+      "id": "minor-arpeggios",
+      "title": "Minor arpeggios: Am, Dm, Em",
+      "summary": "Root, minor third, fifth and octave of three minor chords, then back down. Arpeggios are what bass lines outline.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 8,
+      "bars": [
+        "E5 - A3 - A7 - D7 -",
+        "A5 - D3 - D7 - G7 -",
+        "A7 - D5 - D9 - G9 -",
+        "D7 - A7 - A3 - E5 -"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 110,
+        "trainer": {
+          "step": 4,
+          "reps": 2
+        }
+      },
+      "drums": "eight",
+      "rhythm": "8BEATS3",
+      "recipes": {
+        "b2four": "v2/b2four/n=Round%20Tone/l=80/black-optical-compressor:45,50,50,75/ag-750:60,55,50,15,0,0,75,100"
+      },
+      "focus": [
+        "arpeggio shape",
+        "position shifts"
+      ],
+      "tips": [
+        "The minor shape is the same for every chord: only the starting string and fret change.",
+        "Shift on the open beat before a new chord, not in the middle of a bar."
+      ]
+    },
+    {
+      "id": "walking-approach-notes",
+      "title": "Walk with approach notes",
+      "summary": "Quarter notes through A, D and E: root, third and fifth, then a note a half step away from the next root.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 4,
+      "bars": [
+        "A0 A4 A7 A4",
+        "D0 D4 D7 A6",
+        "A7 D6 D9 E4",
+        "A0 A4 A7 E4"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 120,
+        "trainer": {
+          "step": 5,
+          "reps": 2
+        }
+      },
+      "drums": "swing",
+      "rhythm": "SWING1",
+      "genre": "jazz",
+      "recipes": {
+        "b2four": "v2/b2four/n=Upright-ish/l=75/black-optical-compressor:35,50,50,75/high-eq:0,10,-6,80/ag-750:60,55,40,15,0,0,75,100"
+      },
+      "focus": [
+        "approach notes",
+        "quarter-note feel"
+      ],
+      "tips": [
+        "The fourth note of each bar is the approach: it pulls toward the next root. Lean into it a little.",
+        "Let every quarter note ring right up to the next one. Walking lines sound short and choppy otherwise."
+      ]
+    },
+    {
+      "id": "twelve-bar-boogie",
+      "title": "12-bar blues boogie in A",
+      "summary": "The 12-bar blues with a root, fifth, sixth, fifth boogie figure on open strings, in a shuffle feel.",
+      "level": 2,
+      "source": "original",
+      "author": "Claude",
+      "instrument": "bass",
+      "strings": 4,
+      "steps": 12,
+      "bars": [
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "D0 - D0 G2 - G2 G4 - G4 G2 - G2",
+        "D0 - D0 G2 - G2 G4 - G4 G2 - G2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "E0 - E0 A2 - A2 A4 - A4 A2 - A2",
+        "D0 - D0 G2 - G2 G4 - G4 G2 - G2",
+        "A0 - A0 D2 - D2 D4 - D4 D2 - D2",
+        "E0 - E0 A2 - A2 A4 - A4 A2 - A2"
+      ],
+      "tempo": {
+        "start": 70,
+        "target": 110,
+        "trainer": {
+          "step": 5,
+          "reps": 1
+        }
+      },
+      "drums": "shuffle",
+      "rhythm": "SHUFFLE1",
+      "genre": "blues",
+      "recipes": {
+        "b2four": "v2/b2four/n=Blues%20Boogie/l=80/black-optical-compressor:45,50,50,75/ampg-svt:4,19,0,0,22,0,75,100"
+      },
+      "focus": [
+        "shuffle feel",
+        "12-bar form"
+      ],
+      "tips": [
+        "Shuffle: each beat is long-short, like the word \"hum-pty\". The first note of each pair gets two thirds of the beat.",
+        "Count the bars out loud the first few times: the change to D in bar 5 and the turnaround in bar 12 are where people get lost."
+      ]
     },
     {
       "id": "low-b-roots",
