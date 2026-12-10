@@ -255,3 +255,19 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   .prog-row .meter { grid-column: 1 / -1; }
   .days.wide { grid-template-columns: repeat(15, minmax(0, 1fr)); }
 }
+
+/* --- Takes --- */
+.transport .rec { color: #ffb4ad; }
+.transport .rec[aria-pressed="true"] { border-color: #e5534b; background: #3a1714; }
+.take-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.take { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px) auto auto; align-items: center; gap: 8px 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--raise); }
+.take input[type="checkbox"] { min-height: 0; width: 1.1em; height: 1.1em; accent-color: var(--text); }
+.take-info { display: grid; }
+.take audio { width: 100%; height: 36px; }
+.take button { min-height: 34px; }
+.take a { color: var(--accent); }
+.ab-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@media (max-width: 760px) {
+  .take { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .take audio { grid-column: 1 / -1; }
+}

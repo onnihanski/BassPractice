@@ -136,6 +136,7 @@
           <label class="switch"><input type="checkbox" id="drums-on" checked> Drums</label>
           <label class="switch"><input type="checkbox" id="countin-on" checked> Count-in</label>
         </div>
+        <button type="button" id="rec" class="rec" aria-pressed="false" title="Record your playing with the drums">● Rec</button>
         <button type="button" id="clean" class="clean" title="Save this tempo as one you can play cleanly">I played it clean</button>
         <p class="t-status" id="t-status" aria-live="polite"></p>
       </div>
@@ -168,7 +169,31 @@
       </div>
     </section>
     <section class="view" id="view-takes" data-view="takes" hidden>
-      <div class="page"><h1>Takes</h1><p class="empty">No takes yet.</p></div>
+      <div class="page">
+        <div class="page-head"><h1>Takes</h1><p class="muted">Recordings of your playing with the drums, kept until you close the page. Download the ones you want to keep.</p></div>
+        <section class="card" id="ab-card" hidden>
+          <div class="card-head"><h2>Compare two takes</h2><span class="muted small" id="ab-note"></span></div>
+          <div class="ab-buttons">
+            <button type="button" id="ab-a">Play A</button>
+            <button type="button" id="ab-b">Play B</button>
+            <label class="switch"><input type="checkbox" id="ab-blind"> Blind (hide which is which)</label>
+            <button type="button" id="ab-reveal" hidden>Reveal</button>
+          </div>
+          <p class="hint small">Both play at the same loudness, so the louder take doesn't simply sound better.</p>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Your takes</h2><span class="muted small">Tick two to compare</span></div>
+          <ol class="take-list" id="take-list"></ol>
+          <p class="empty" id="takes-empty">No takes yet. Open an exercise and press <b>● Rec</b>.</p>
+        </section>
+        <section class="card settings">
+          <div class="card-head"><h2>Recording</h2></div>
+          <label class="set-row">Input <select id="input-device"><option value="">Default input</option></select></label>
+          <label class="set-row">Latency offset <input type="number" id="take-offset" min="0" max="1000" step="0.1" inputmode="decimal"> ms</label>
+          <p class="hint small" id="offset-note"></p>
+          <p class="hint small">With a B2 Four or MS-60B+ on USB, pick it as the input and listen through the pedal's headphone or amp output, and switch Demo off so you hear only yourself and the drums. The offset lines your playing up with the drums; leave it empty for the browser's estimate.</p>
+        </section>
+      </div>
     </section>
   </main>
 

@@ -8,6 +8,7 @@ import { renderToday } from './today-ui.js';
 import { renderPracticeCard, renderProgress } from './progress-ui.js';
 import { getProgress } from './practice-store.js';
 import { practisedOn } from './log.js';
+import { initTakes } from './takes-ui.js';
 import { localDay } from './routine.js';
 
 const fetchJson = async (path) => {
@@ -49,6 +50,7 @@ function libraryStatus(ex) {
   return best >= ex.tempo.target ? '✓ target' : `${best} BPM`;
 }
 
+initTakes();
 catalog = await loadCatalog(fetchJson);
 renderLibrary(catalog, { status: libraryStatus });
 window.addEventListener('hashchange', show);

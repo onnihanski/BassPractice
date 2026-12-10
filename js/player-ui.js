@@ -10,6 +10,7 @@ import { exerciseSettings, saveExerciseSettings, readJson, writeJson } from './s
 import { showTone, updateToneTempo } from './tone-ui.js';
 import { recordTime, recordClean, getProgress } from './practice-store.js';
 import { playedSeconds } from './schedule.js';
+import { startTake, stopTake, isRecording, formatDuration } from './takes.js';
 
 let tab = null;
 let ex = null;
@@ -29,7 +30,7 @@ const player = createPlayer({
   render(pass, sampleRate) {
     return renderPass(ex, pass, sampleRate, { demo: true, drums: true });
   },
-  onStop(timeline, t) { flushTime(timeline, t); showPlaying(false); },
+  onStop(timeline, t) { flushTime(timeline, t); showPlaying(false); if (isRecording()) finishRecording(); },
 });
 
 const clampBpm = (v) => Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(v)));
@@ -188,6 +189,29 @@ function markCleanNow() {
   status(reached ? `Clean at ${state.bpm} BPM: target reached!` : `Saved: clean at ${state.bpm} BPM (best ${p.best}).`);
 }
 
+// --- Takes ---
+function showRecording(on) {
+  $('rec').setAttribute('aria-pressed', String(on));
+  $('rec').textContent = on ? '■ Stop rec' : '● Rec';
+}
+
+async function toggleRecord() {
+  if (!ex) return;
+  if (isRecording()) return finishRecording();
+  const problem = await startTake(player, { exerciseId: ex.id, title: ex.title, bpm: state.bpm });
+  if (problem) return status(problem);
+  showRecording(true);
+  if (!player.playing) await togglePlay();
+  status('Recording your input with the drums…');
+}
+
+async function finishRecording() {
+  showRecording(false);
+  const take = await stopTake();
+  if (player.playing) player.stop();
+  status(take ? `Take saved (${formatDuration(take.seconds)}): see Takes. Download it to keep it.` : 'The take was too short to keep.');
+}
+
 let ladderShown = null;
 function drawLadderOnce(i) {
   if (ladderShown === i) return;
@@ -215,6 +239,7 @@ function follow() {
 function bind() {
   $('play').addEventListener('click', togglePlay);
   $('clean').addEventListener('click', markCleanNow);
+  $('rec').addEventListener('click', toggleRecord);
   window.addEventListener('pagehide', () => { if (player.playing) flushTime(); });
   $('slower').addEventListener('click', () => setBpm(state.bpm - 2));
   $('faster').addEventListener('click', () => setBpm(state.bpm + 2));
@@ -241,6 +266,7 @@ bind();
 selectPanel('tab-practice');
 
 export function showLesson(catalog, id) {
+  if (isRecording()) finishRecording();
   player.stop(true);
   showPlaying(false);
   ex = catalog.byId.get(id) ?? null;
@@ -274,6 +300,7 @@ export function showLesson(catalog, id) {
 }
 
 export function leaveLesson() {
+  if (isRecording()) finishRecording();
   player.stop(true);
   showPlaying(false);
   tab?.destroy();
