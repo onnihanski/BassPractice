@@ -10,6 +10,7 @@ import { getProgress } from './practice-store.js';
 import { practisedOn } from './log.js';
 import { initTakes } from './takes-ui.js';
 import { localDay } from './routine.js';
+import { showToneLink } from './tone-link-ui.js';
 
 const fetchJson = async (path) => {
   const res = await fetch(path);
@@ -23,13 +24,14 @@ let current = null;
 function show() {
   const route = viewFor(location.hash);
   for (const el of document.querySelectorAll('main .view')) el.hidden = el.dataset.view !== route.view;
-  const tabView = route.view === 'lesson' ? 'library' : route.view;
+  const tabView = route.view === 'lesson' || route.view === 'tone' ? 'library' : route.view;
   for (const a of document.querySelectorAll('.sections a')) {
     if (a.dataset.view === tabView) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   if (current === 'lesson' && route.view !== 'lesson') leaveLesson();
   if (route.view === 'lesson') showLesson(catalog, route.id);
+  if (route.view === 'tone') showToneLink(catalog, route.link);
   if (route.view === 'today') drawToday();
   if (route.view === 'progress') renderProgress(catalog);
   if (route.view === 'library') renderLibrary(catalog, { status: libraryStatus });

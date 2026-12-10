@@ -18,7 +18,7 @@ function setStrings(n) {
   document.dispatchEvent(new CustomEvent('bp-settings'));
 }
 
-function row(ex) {
+export function exerciseRow(ex) {
   const li = document.createElement('li');
   const a = document.createElement('a');
   a.className = 'ex-row';
@@ -66,7 +66,7 @@ function draw() {
     p.textContent = track.summary;
     const ol = document.createElement('ol');
     ol.className = 'ex-list';
-    ol.append(...list.map(row));
+    ol.append(...list.map(exerciseRow));
     if (!track.exercises.length) ol.append(Object.assign(document.createElement('li'), { className: 'muted', textContent: 'Coming soon.' }));
     section.append(h, p, ol);
     return section;

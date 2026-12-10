@@ -1,0 +1,16 @@
+{
+  "name": "BassPractice: bass exercises with tones for your Zoom pedal",
+  "short_name": "BassPractice",
+  "description": "Bass exercises and grooves with a speed trainer, practice log and a tone recipe for your Zoom B2 Four or MS-60B+. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131417",
+  "theme_color": "#131417",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

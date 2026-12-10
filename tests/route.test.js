@@ -19,3 +19,9 @@ test('a lesson link opens the player on that exercise', () => {
   assert.equal(viewFor('#l1/').view, 'today');
   assert.equal(viewFor('#l1/Bad Id').view, 'today');
 });
+
+test('a tone link carries the BassFXGen recipe link', () => {
+  assert.deepEqual(viewFor('#tone/v2/b2four/n=Fat/dynamic-compressor:6,40,1'), { view: 'tone', link: 'v2/b2four/n=Fat/dynamic-compressor:6,40,1' });
+  assert.equal(viewFor('#tone/').view, 'today');
+  assert.equal(viewFor('#tone/v2').view, 'today');
+});
