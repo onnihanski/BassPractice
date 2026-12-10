@@ -40,10 +40,14 @@ Plan (approved 2026-12-10): https://claude.ai/artifact/6KH226GCCWeNvN4yiGbMP5
 index.html            the whole app; views by location.hash
 css/style.css         Editor look (palette and sizes from BassFXGen)
 js/main.js            start-up, routing between views
+js/route.js           which view a page address shows (pure, tested)
+js/lesson.js          exercise format: tab tokens → notes, checks (pure, tested); format described at the top
+js/catalog.js         tracks + exercises from data/, filters (pure, tested)
 vendor/bassfxgen/     copied BassFXGen files (see above)
-data/                 tracks and lessons
+data/tracks.json      tracks in Library order
+data/lessons/<track>.json  that track's exercises, in order
 scripts/              vendor-bassfxgen.mjs, vendor-files.json
-tests/                node tests
+tests/                node tests; tests/fixtures/lesson-ids.json locks exercise ids (add, never remove)
 precache.json         every file the app needs offline (tests/precache.test.js keeps it complete)
 ```
 
