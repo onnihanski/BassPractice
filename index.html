@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BassPractice</title>
+  <meta name="description" content="Bass exercises and grooves, each with a tone recipe for your Zoom pedal from BassFXGen.">
+  <meta name="theme-color" content="#131417">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#today"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">BassPractice</span></a>
+    <nav class="sections" aria-label="Sections">
+      <a href="#today" data-view="today">Today</a>
+      <a href="#library" data-view="library">Library</a>
+      <a href="#progress" data-view="progress">Progress</a>
+      <a href="#takes" data-view="takes">Takes</a>
+    </nav>
+    <div class="top-right"></div>
+  </header>
+
+  <main>
+    <section class="view" id="view-today" data-view="today" hidden>
+      <div class="page"><h1>Today</h1><p class="empty">Your practice routine will show here.</p></div>
+    </section>
+    <section class="view" id="view-library" data-view="library" hidden>
+      <div class="page"><h1>Library</h1><p class="empty">Lessons are on their way.</p></div>
+    </section>
+    <section class="view" id="view-progress" data-view="progress" hidden>
+      <div class="page"><h1>Progress</h1><p class="empty">Nothing logged yet.</p></div>
+    </section>
+    <section class="view" id="view-takes" data-view="takes" hidden>
+      <div class="page"><h1>Takes</h1><p class="empty">No takes yet.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    Tones by <a href="https://onnihanski.github.io/BassFXGen/">BassFXGen</a>.
+    Exercises written for this app. Everything you save stays in this browser.
+    <a href="https://github.com/onnihanski/BassPractice">Source</a> (MIT).
+  </footer>
+</body>
+</html>

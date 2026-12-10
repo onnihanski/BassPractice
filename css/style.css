@@ -1,0 +1,70 @@
+/* BassPractice: the Editor look of BassFXGen (PR 153). One dark palette, system fonts. */
+:root {
+  color-scheme: dark;
+  --bg: #131417;
+  --surface: #191a1e;
+  --raise: #1e2024;
+  --field: #111215;
+  --text: #e8e6e1;
+  --muted: #a9a7a0;
+  --line: #2f3137;
+  --line-strong: #3d4047;
+  --accent: #f2b45a;
+  --accent-text: #1a1408;
+  --danger: #ff8a78;
+  --ok: #7fd39c;
+  --led-on: #ff3b24;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5; background: var(--bg); }
+[hidden] { display: none !important; }
+a { color: var(--text); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+p { margin: 0 0 10px; }
+.muted, .hint { color: var(--muted); }
+.small { font-size: 13px; }
+
+button, input, select {
+  font: inherit; min-height: 40px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--field); color: var(--text); padding: 6px 12px;
+}
+button { cursor: pointer; background: var(--surface); }
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--text); color: var(--bg); border: 0; border-radius: 999px; font-weight: 700; padding: 0 18px; }
+button.primary:hover:not(:disabled) { filter: brightness(0.92); }
+.link-button { min-height: 0; padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- Top bar --- */
+.topbar { display: flex; align-items: center; gap: 28px; min-height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.brand { align-self: stretch; display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.brand-mark { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); position: relative; }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; top: 6px; width: 3px; height: 10px; background: var(--accent-text); border-radius: 1px; }
+.brand-mark::before { left: 6px; }
+.brand-mark::after { right: 6px; }
+.sections { display: flex; gap: 4px; align-self: stretch; }
+.sections a { display: flex; align-items: center; padding: 0 12px; border-bottom: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.sections a:hover { color: var(--text); }
+.sections a[aria-current] { color: var(--text); border-bottom-color: var(--text); }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+.view { flex: 1 0 auto; display: flex; flex-direction: column; }
+.page { width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
+.page h1 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 6px; }
+.empty { padding: 40px 0; color: var(--muted); }
+
+.site-foot { padding: 14px 20px 18px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+.site-foot a { color: var(--muted); }
+
+@media (max-width: 959px) {
+  .topbar { position: sticky; top: 0; z-index: 20; gap: 0 12px; padding: 0 12px; background: var(--bg); flex-wrap: wrap; }
+  .brand-name { display: none; }
+  .sections { order: 3; width: 100%; overflow-x: auto; }
+}
